@@ -1,0 +1,619 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:avel:schema:0.1",
+  "title": "AVEL 0.1 record",
+  "description": "One JSONL record in the Agent-oriented Video Event Language.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/streamRecord"
+    },
+    {
+      "$ref": "#/$defs/entityRecord"
+    },
+    {
+      "$ref": "#/$defs/evidenceRecord"
+    },
+    {
+      "$ref": "#/$defs/observationRecord"
+    },
+    {
+      "$ref": "#/$defs/relationRecord"
+    },
+    {
+      "$ref": "#/$defs/eventRecord"
+    },
+    {
+      "$ref": "#/$defs/revisionRecord"
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$"
+    },
+    "vocabularyTerm": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "utcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ]
+    },
+    "attributeScalar": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attributeValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/attributeScalar"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attributeScalar"
+          },
+          "maxItems": 256
+        }
+      ]
+    },
+    "attributes": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/attributeValue"
+      }
+    },
+    "evidenceReferences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identifier"
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "bbox2d": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "bbox_2d"
+        },
+        "coordinate_space": {
+          "enum": [
+            "normalized",
+            "image"
+          ]
+        },
+        "xywh": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "type",
+        "coordinate_space",
+        "xywh"
+      ]
+    },
+    "baseRecord": {
+      "type": "object",
+      "properties": {
+        "avel": {
+          "const": "0.1"
+        },
+        "kind": {
+          "enum": [
+            "stream",
+            "entity",
+            "evidence",
+            "observe",
+            "relation",
+            "event",
+            "revise"
+          ]
+        },
+        "record_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "stream_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_time": {
+          "$ref": "#/$defs/utcDateTime"
+        },
+        "ingest_time": {
+          "$ref": "#/$defs/utcDateTime"
+        },
+        "producer": {
+          "$ref": "#/$defs/producer"
+        }
+      },
+      "required": [
+        "avel",
+        "kind",
+        "record_id",
+        "stream_id",
+        "sequence",
+        "event_time",
+        "producer"
+      ]
+    },
+    "streamRecord": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseRecord"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "stream"
+            },
+            "stream": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "media_type": {
+                  "enum": [
+                    "video",
+                    "audio_video"
+                  ]
+                },
+                "clock": {
+                  "const": "utc"
+                },
+                "source_uri": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "frame_rate": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "media_type",
+                "clock"
+              ]
+            }
+          },
+          "required": [
+            "stream"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "entityRecord": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseRecord"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "entity"
+            },
+            "entity": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entity_id": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "type": {
+                  "$ref": "#/$defs/vocabularyTerm"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "attributes": {
+                  "$ref": "#/$defs/attributes"
+                }
+              },
+              "required": [
+                "entity_id",
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "entity"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "evidenceRecord": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseRecord"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "evidence"
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "evidence_id": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "media_type": {
+                  "enum": [
+                    "video_frame",
+                    "video_clip",
+                    "image",
+                    "audio_clip",
+                    "model_output"
+                  ]
+                },
+                "uri": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "start_time": {
+                  "$ref": "#/$defs/utcDateTime"
+                },
+                "end_time": {
+                  "$ref": "#/$defs/utcDateTime"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{64}$"
+                }
+              },
+              "required": [
+                "evidence_id",
+                "media_type",
+                "uri"
+              ]
+            }
+          },
+          "required": [
+            "evidence"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "observationRecord": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseRecord"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "observe"
+            },
+            "subject": {
+              "$ref": "#/$defs/identifier"
+            },
+            "attributes": {
+              "$ref": "#/$defs/attributes"
+            },
+            "geometry": {
+              "$ref": "#/$defs/bbox2d"
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "evidence": {
+              "$ref": "#/$defs/evidenceReferences"
+            }
+          },
+          "required": [
+            "subject",
+            "evidence"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "attributes"
+              ]
+            },
+            {
+              "required": [
+                "geometry"
+              ]
+            }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "relationRecord": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseRecord"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "relation"
+            },
+            "relation": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "relation_id": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "subject": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "predicate": {
+                  "$ref": "#/$defs/vocabularyTerm"
+                },
+                "object": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "phase": {
+                  "enum": [
+                    "assert",
+                    "end"
+                  ]
+                }
+              },
+              "required": [
+                "relation_id",
+                "subject",
+                "predicate",
+                "object",
+                "phase"
+              ]
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "evidence": {
+              "$ref": "#/$defs/evidenceReferences"
+            }
+          },
+          "required": [
+            "relation",
+            "evidence"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "eventRecord": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseRecord"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "event"
+            },
+            "event": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "event_id": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "type": {
+                  "$ref": "#/$defs/vocabularyTerm"
+                },
+                "phase": {
+                  "enum": [
+                    "start",
+                    "update",
+                    "end",
+                    "instant"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "tentative",
+                    "confirmed"
+                  ]
+                },
+                "participants": {
+                  "type": "object",
+                  "propertyNames": {
+                    "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/identifier"
+                  },
+                  "minProperties": 1,
+                  "maxProperties": 32
+                },
+                "attributes": {
+                  "$ref": "#/$defs/attributes"
+                }
+              },
+              "required": [
+                "event_id",
+                "type",
+                "phase",
+                "status",
+                "participants"
+              ]
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "evidence": {
+              "$ref": "#/$defs/evidenceReferences"
+            }
+          },
+          "required": [
+            "event",
+            "evidence"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "revisionBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_record_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "action": {
+          "enum": [
+            "confirm",
+            "retract",
+            "supersede"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "replacement_record_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "target_record_id",
+        "action",
+        "reason"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "supersede"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "required": [
+              "replacement_record_id"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "replacement_record_id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "revisionRecord": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseRecord"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "revise"
+            },
+            "revision": {
+              "$ref": "#/$defs/revisionBody"
+            },
+            "evidence": {
+              "$ref": "#/$defs/evidenceReferences"
+            }
+          },
+          "required": [
+            "revision"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

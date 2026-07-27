@@ -1,0 +1,40 @@
+{
+  "name": "avel-lang",
+  "version": "0.1.0",
+  "description": "Agent-oriented Video Event Language reference implementation",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "avel": "./dist/src/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./schema": "./schema/avel-0.1.schema.json"
+  },
+  "files": [
+    "dist/src",
+    "schema",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test:compiled": "node --test dist/test/validator.test.js dist/test/runtime.test.js",
+    "test": "npm run build && npm run test:compiled",
+    "check": "npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "typescript": "^7.0.2"
+  }
+}
