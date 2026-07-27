@@ -1,3 +1,10 @@
+export {
+  OnvifAvelAdapter,
+  convertOnvifMetadata,
+  type OnvifAdapterDiagnostic,
+  type OnvifAdapterOptions,
+  type OnvifConversionResult,
+} from "./adapters/onvif.js";
 export { parseAvelJsonl } from "./jsonl.js";
 export {
   AvelRuntime,

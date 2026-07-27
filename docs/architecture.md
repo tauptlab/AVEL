@@ -10,8 +10,8 @@ AVEL separates semantic capture from agent reasoning:
    verify it.
 5. **Exporters** translate AVEL into domain formats or UI overlays.
 
-The 0.1 implementation covers steps 2 and 3 and includes a human-readable
-example for step 1.
+The 0.1 implementation covers steps 2 and 3. Its first step-1 integration is an
+ONVIF Scene Description object adapter.
 
 ## Evidence, state, and event layers
 
@@ -32,7 +32,7 @@ AVEL 0.1 does not include:
 - video transport;
 - binary encoding;
 - query-conditioned summarization;
-- ONVIF/OpenLABEL adapters;
+- complete ONVIF coverage and an OpenLABEL adapter;
 - distributed stream consistency.
 
 Those features should be added only after the core record model passes

@@ -1,6 +1,6 @@
 # AVEL 0.1 Specification
 
-Status: working draft
+Status: frozen record schema; implementation profile under development
 
 AVEL (Agent-oriented Video Event Language) is an append-only semantic event
 format for AI agents that consume live video analytics. This document defines
@@ -80,6 +80,10 @@ geometry, or both.
 
 Observations describe evidence, not conclusions. A producer SHOULD use `event`
 for inferred situations such as `possible_fall`.
+
+For `bbox_2d`, `xywh` is `[x, y, width, height]` with a top-left origin.
+`normalized` coordinates use the interval `[0, 1]`; `image` coordinates use
+pixels in the referenced source frame.
 
 ### 4.5 `relation`
 

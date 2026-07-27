@@ -47,15 +47,25 @@ Each line is an independent AVEL record:
 See [the 0.1 specification](docs/spec-v0.1.md) and the complete
 [camera example](examples/camera.avel.jsonl).
 
+Convert an ONVIF Scene Description document to AVEL JSONL:
+
+```bash
+node dist/src/cli.js import-onvif examples/onvif-metadata.xml \
+  --stream-id cam:onvif \
+  --source-uri rtsp://camera.example/onvif
+```
+
 ## Project layout
 
 - `schema/`: normative JSON Schema.
 - `docs/`: language semantics and architecture decisions.
+- `src/adapters/`: source-format adapters, beginning with ONVIF metadata.
 - `src/`: validator, JSONL parser, runtime, and CLI.
 - `examples/`: valid AVEL streams.
 - `test/`: conformance and runtime tests.
 
 ## Status
 
-AVEL 0.1 is pre-release work. Backward compatibility is not promised until the
-0.1 schema and semantic test suite are frozen.
+AVEL 0.1 is pre-release work. The record schema is frozen and protected by a
+checked-in SHA-256 digest; adapters and runtime diagnostics remain under active
+development.
