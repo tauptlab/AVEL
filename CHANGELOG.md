@@ -6,6 +6,15 @@ record format.
 
 ## [Unreleased]
 
+### Added
+
+- AVEL-Eval 0.1 schema, evaluation engine, CLI command, and public API.
+- Versioned synthetic E1 corpus with equivalent ONVIF/OpenLABEL vehicle and
+  crossing-person identity scenarios.
+- Quantitative gates for observation, type, bbox, time, confidence, attributes,
+  evidence, identity, schema validity, diagnostics, and determinism.
+- Reproducible Node.js 22 evaluation baseline and deliberate degradation tests.
+
 ## [0.1.0] - 2026-07-27
 
 ### Added

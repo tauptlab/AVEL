@@ -25,8 +25,10 @@ npm run test:coverage
 2. Add or update tests before changing observable behavior.
 3. Run `npm test` and `npm run test:coverage`.
 4. Run `npm run benchmark:compare` for adapter or runtime changes.
-5. Run `npm run release:check` for packaging or public API changes.
-6. Explain compatibility and benchmark effects in the pull request.
+5. Run `npm run evaluation:run` for adapter fidelity changes.
+6. Run `npm run release:check` for packaging or public API changes.
+7. Explain compatibility, evaluation, and benchmark effects in the pull
+   request.
 
 ## Schema compatibility
 
@@ -44,7 +46,9 @@ Adapters must:
 - attach every assertion to evidence;
 - report unsupported or ambiguous input instead of guessing;
 - keep source-specific data in namespaced attributes;
-- include equivalent-scene and malformed-input tests.
+- include equivalent-scene and malformed-input tests; and
+- add a gold scenario plus a deliberate degradation test for newly evaluated
+  capabilities.
 
 ## Tests and performance
 

@@ -1,0 +1,305 @@
+{
+  "$schema": "./avel-eval-0.1.schema.json",
+  "avel_eval": "0.1",
+  "corpus_id": "avel-synthetic-equivalence-0.1",
+  "title": "AVEL 0.1 synthetic adapter-fidelity corpus",
+  "description": "Equivalent ONVIF and OpenLABEL scenes covering geometry, time, type, confidence, semantic attributes, evidence, and identity continuity.",
+  "evidence_level": "E1",
+  "provenance": {
+    "kind": "synthetic",
+    "license": "Apache-2.0"
+  },
+  "default_thresholds": {
+    "matching_iou_min": 0.1,
+    "matching_time_tolerance_ms": 1000,
+    "bbox_iou_threshold": 0.5,
+    "temporal_tolerance_ms": 40,
+    "observation_f1_min": 1,
+    "type_accuracy_min": 1,
+    "bbox_mean_iou_min": 0.99,
+    "bbox_iou_pass_rate_min": 1,
+    "temporal_mae_ms_max": 1,
+    "temporal_within_tolerance_rate_min": 1,
+    "confidence_mae_max": 0.001,
+    "attribute_f1_min": 1,
+    "evidence_grounding_rate_min": 1,
+    "identity_consistency_min": 1,
+    "schema_valid_rate_min": 1,
+    "max_errors": 0,
+    "determinism_required": true
+  },
+  "scenarios": [
+    {
+      "scenario_id": "vehicle-onvif",
+      "format": "onvif",
+      "source": "../examples/onvif-metadata.xml",
+      "adapter_options": {
+        "streamId": "eval:vehicle:onvif",
+        "width": 640,
+        "height": 480
+      },
+      "gold_observations": [
+        {
+          "track_id": "vehicle:22",
+          "type": "vehicle",
+          "event_time": "2026-07-27T03:03:14.220Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.03125, 0.833333, 0.125, 0.104167]
+          },
+          "confidence": 0.93,
+          "semantic_attributes": {
+            "class_label": "Vehicle"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "vehicle:22",
+          "type": "vehicle",
+          "event_time": "2026-07-27T03:03:14.720Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.0625, 0.791667, 0.125, 0.125]
+          },
+          "confidence": 0.88,
+          "semantic_attributes": {
+            "class_label": "Car",
+            "idle": true
+          },
+          "evidence_required": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "vehicle-openlabel",
+      "format": "openlabel",
+      "source": "../examples/openlabel-camera.json",
+      "adapter_options": {
+        "streamId": "eval:vehicle:openlabel",
+        "streamUid": "front_camera"
+      },
+      "gold_observations": [
+        {
+          "track_id": "vehicle:22",
+          "type": "vehicle",
+          "event_time": "2026-07-27T03:03:14.220Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.03125, 0.833333, 0.125, 0.104167]
+          },
+          "confidence": 0.93,
+          "semantic_attributes": {
+            "class_label": "Vehicle"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "vehicle:22",
+          "type": "vehicle",
+          "event_time": "2026-07-27T03:03:14.720Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.0625, 0.791667, 0.125, 0.125]
+          },
+          "confidence": 0.88,
+          "semantic_attributes": {
+            "class_label": "Car",
+            "idle": true
+          },
+          "evidence_required": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "crossing-persons-onvif",
+      "format": "onvif",
+      "source": "./fixtures/crossing-persons.onvif.xml",
+      "adapter_options": {
+        "streamId": "eval:crossing:onvif",
+        "width": 1000,
+        "height": 500
+      },
+      "gold_observations": [
+        {
+          "track_id": "person:p1",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.000Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.1, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.95,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "person:p2",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.000Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.8, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.9,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "person:p1",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.040Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.4, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.95,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "person:p2",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.040Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.5, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.9,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "person:p1",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.080Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.7, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.95,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "person:p2",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.080Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.2, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.9,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "crossing-persons-openlabel",
+      "format": "openlabel",
+      "source": "./fixtures/crossing-persons.openlabel.json",
+      "adapter_options": {
+        "streamId": "eval:crossing:openlabel",
+        "streamUid": "camera"
+      },
+      "gold_observations": [
+        {
+          "track_id": "person:p1",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.000Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.1, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.95,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "person:p2",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.000Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.8, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.9,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "person:p1",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.040Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.4, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.95,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "person:p2",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.040Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.5, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.9,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "person:p1",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.080Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.7, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.95,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        },
+        {
+          "track_id": "person:p2",
+          "type": "person",
+          "event_time": "2026-07-27T04:00:00.080Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [0.2, 0.2, 0.1, 0.2]
+          },
+          "confidence": 0.9,
+          "semantic_attributes": {
+            "class_label": "Person"
+          },
+          "evidence_required": true
+        }
+      ]
+    }
+  ]
+}

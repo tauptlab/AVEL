@@ -49,7 +49,13 @@
       "types": "./dist/src/comparison.d.ts",
       "import": "./dist/src/comparison.js"
     },
+    "./evaluation": {
+      "types": "./dist/src/evaluation-runner.d.ts",
+      "import": "./dist/src/evaluation-runner.js"
+    },
     "./schema": "./schema/avel-0.1.schema.json",
+    "./evaluation/schema": "./evaluation/avel-eval-0.1.schema.json",
+    "./evaluation/corpus": "./evaluation/corpus-v0.1.json",
     "./package.json": "./package.json"
   },
   "files": [
@@ -57,6 +63,7 @@
     "schema",
     "docs",
     "examples",
+    "evaluation",
     "benchmarks",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
@@ -77,6 +84,8 @@
     "test:coverage": "npm run build && node --experimental-test-coverage --test-coverage-include=\"dist/src/**/*.js\" --test-coverage-lines=80 --test-coverage-branches=70 --test-coverage-functions=85 --test dist/test/*.test.js",
     "check": "npm test",
     "benchmark:compare": "npm run build && node dist/src/cli.js compare examples/onvif-metadata.xml examples/openlabel-camera.json --stream-id cam:equivalent --width 640 --height 480 --iterations 500",
+    "evaluation:run": "npm run build && node dist/src/cli.js evaluate evaluation/corpus-v0.1.json --iterations 20",
+    "evaluation:baseline": "npm run build && node scripts/write-evaluation-baseline.mjs --iterations 100",
     "release:check": "npm run test:coverage && node scripts/verify-release.mjs",
     "release:publish-check": "npm run test:coverage && node scripts/verify-release.mjs --require-publishable",
     "release:tag-check": "node scripts/verify-release-tag.mjs",

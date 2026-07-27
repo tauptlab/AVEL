@@ -15,6 +15,10 @@ import {
 } from "./adapters/openlabel.js";
 import { benchmarkAdapter } from "./benchmark.js";
 import { compareAdapters } from "./comparison.js";
+import {
+  evaluateCorpus,
+  EvaluationManifestError,
+} from "./evaluation-runner.js";
 import { parseAvelJsonl } from "./jsonl.js";
 import { AvelRuntime, type RuntimeDiagnostic } from "./runtime.js";
 import type { JsonlIssue } from "./types.js";
@@ -28,6 +32,7 @@ Usage:
   avel import-openlabel <annotations.json> --stream-id <id> [options]
   avel benchmark <onvif|openlabel> <input> --stream-id <id> [options]
   avel compare <onvif.xml> <openlabel.json> --stream-id <id> [options]
+  avel evaluate <corpus.json> [--iterations <n>]
 
 Commands:
   validate  Validate JSON, schema, identities, ordering, and references.
@@ -38,6 +43,7 @@ Commands:
             Convert ASAM OpenLABEL 1.0.0 JSON to AVEL JSONL on stdout.
   benchmark Measure conversion, validation, projection, and representation size.
   compare   Verify semantic equivalence and compare adapter performance.
+  evaluate  Score adapter fidelity against a versioned AVEL-Eval gold corpus.
 
 ONVIF options:
   --stream-id <id>       Required AVEL stream identifier.
@@ -63,6 +69,9 @@ Benchmark options:
 Comparison options:
   Uses the shared --stream-id, --width, --height, --frame-rate, and
   --iterations options for both equivalent inputs.
+
+Evaluation options:
+  --iterations <n>       Repeated end-to-end runs per scenario, default 20.
 `;
 
 function printJsonlIssue(issue: JsonlIssue): void {
@@ -508,9 +517,56 @@ async function runComparison(
   return result.semantics.equivalent && errors === 0 ? 0 : 1;
 }
 
+async function runEvaluation(
+  corpusFile: string,
+  args: string[],
+): Promise<number> {
+  const parsed = optionValues(
+    args,
+    new Set(["--iterations"]),
+    "evaluation",
+  );
+  if (parsed.values === undefined) {
+    console.error(parsed.error ?? "Invalid evaluation options.");
+    return 2;
+  }
+  const rawIterations = parsed.values.get("--iterations");
+  const iterations =
+    rawIterations === undefined ? 20 : Number(rawIterations);
+  if (
+    !Number.isInteger(iterations) ||
+    iterations < 1 ||
+    iterations > 10_000
+  ) {
+    console.error(
+      "--iterations must be an integer between 1 and 10000.",
+    );
+    return 2;
+  }
+
+  try {
+    const report = await evaluateCorpus(corpusFile, { iterations });
+    console.log(JSON.stringify(report, null, 2));
+    return report.summary.passed ? 0 : 1;
+  } catch (error) {
+    if (error instanceof EvaluationManifestError) {
+      console.error(error.message);
+      for (const issue of error.issues) {
+        console.error(`  ${issue}`);
+      }
+      return 2;
+    }
+    throw error;
+  }
+}
+
 async function main(): Promise<void> {
   const [command, file, ...args] = process.argv.slice(2);
 
+  if (command === "evaluate" && file !== undefined) {
+    process.exitCode = await runEvaluation(file, args);
+    return;
+  }
   if (command === "compare" && file !== undefined && args[0] !== undefined) {
     process.exitCode = await runComparison(file, args[0], args.slice(1));
     return;

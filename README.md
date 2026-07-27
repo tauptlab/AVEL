@@ -23,7 +23,8 @@ transport protocol, or replacement for ONVIF and OpenLABEL.
 
 > **Release status:** AVEL 0.1.0 is the first public release of the format and
 > reference toolchain. The schema, adapters, runtime, tests, benchmarks,
-> packaging gates, and release automation are included.
+> AVEL-Eval fidelity gates, packaging checks, and release automation are
+> included. npm registry publication is not required to use the project.
 
 ## Why AVEL?
 
@@ -61,17 +62,11 @@ flowchart LR
 - ONVIF Analytics Scene Description object conversion.
 - ASAM OpenLABEL 1.0.0 camera-object conversion.
 - Equivalent-scene semantic comparison across source formats.
+- Versioned AVEL-Eval gold corpus with fidelity and regression gates.
 - Exact representation-size and conversion/validation/projection benchmarks.
 - TypeScript library, CLI, package exports, and consumer-install smoke test.
 
 ## Installation
-
-### From npm
-
-```bash
-npm install avel-lang
-npx avel
-```
 
 ### From source
 
@@ -143,6 +138,7 @@ written to standard error so conversion can be used safely in a pipeline.
 | `avel import-openlabel <json>` | Convert OpenLABEL 1.0.0 JSON to AVEL JSONL |
 | `avel benchmark <format> <file>` | Measure adapter, validation, and projection cost |
 | `avel compare <onvif> <openlabel>` | Compare equivalent inputs semantically and by performance |
+| `avel evaluate <corpus>` | Score adapter fidelity against a versioned gold corpus |
 
 Run `avel` without arguments for the complete option reference.
 
@@ -168,6 +164,40 @@ The command exits successfully only when:
 - image and normalized boxes resolve to the same normalized geometry; and
 - entity type, latest event time, confidence, class label, and supported
   semantic attributes match.
+
+### Evaluate adapter fidelity
+
+Run the checked-in AVEL-Eval 0.1 corpus:
+
+```bash
+npm run evaluation:run
+```
+
+The corpus contains four equivalent-format scenarios and 16 gold
+observations. It scores observation preservation, entity type, bbox IoU,
+timestamp and confidence error, semantic attributes, evidence grounding,
+multi-frame identity continuity, schema validity, diagnostics, repeatability,
+size, and end-to-end latency.
+
+The checked-in synthetic E1 baseline passes all four scenarios:
+
+| Metric | Result |
+| --- | ---: |
+| Matched observations | 16 / 16 |
+| Observation F1 | 1.0 |
+| Mean bbox IoU | 0.999999 |
+| Timestamp MAE | 0 ms |
+| Confidence MAE | 0 |
+| Attribute F1 | 1.0 |
+| Evidence grounding | 1.0 |
+| Identity consistency | 1.0 |
+| Schema-valid rate | 1.0 |
+| Adapter/schema/runtime errors | 0 |
+
+This is a deterministic adapter-conformance result over synthetic fixtures,
+not a claim about detector accuracy or real-video agent comprehension. See the
+[AVEL-Eval methodology](docs/evaluation.md) and
+[full baseline](benchmarks/evaluation-baseline-node22-win32-x64.json).
 
 ## Library API
 
@@ -370,6 +400,7 @@ comprehension, or superiority of one source standard. See the
 | ONVIF object profile | Experimental |
 | OpenLABEL camera-object profile | Experimental |
 | Benchmark API | Experimental |
+| AVEL-Eval 0.1 and E1 corpus | Experimental |
 | CLI | Release candidate |
 
 Supported runtimes:
@@ -388,6 +419,7 @@ Node.js 20 is not supported because it reached end of life in 2026.
 - [ONVIF adapter profile](docs/onvif-adapter.md)
 - [OpenLABEL adapter profile](docs/openlabel-adapter.md)
 - [Benchmark methodology](docs/benchmarking.md)
+- [AVEL-Eval methodology and Evidence Levels](docs/evaluation.md)
 - [Release process](docs/releasing.md)
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md)
@@ -400,6 +432,8 @@ npm ci
 npm test
 npm run test:coverage
 npm run benchmark:compare
+npm run evaluation:run
+npm run evaluation:baseline
 npm run release:check
 npm run release:tag-check -- v0.1.0
 ```
@@ -412,15 +446,17 @@ project, imports the public API, and executes the installed CLI.
 
 The CI matrix covers Node.js 22 and 24 on Linux and Windows, plus Node.js 26 on
 Linux. CI also audits production dependencies, inspects package contents, runs
-the consumer-install smoke test, and uploads a comparison report. Publishing a
-GitHub Release runs a second guarded workflow that verifies version alignment,
-publishes through npm trusted publishing, and attaches the package plus
-checksum to the release.
+the consumer-install smoke test, and uploads comparison and AVEL-Eval reports.
+Publishing a GitHub Release runs a second guarded workflow that verifies
+version alignment, publishes through npm trusted publishing, and attaches the
+package plus checksum to the release.
 
 ## Roadmap
 
-- Shared real-video corpus with question-answer recall evaluation.
-- Tokenizer-specific agent-context cost measurements.
+- E2 licensed real-video corpus with independent gold annotations.
+- E3 fixed-model agent-task A/B evaluation across raw metadata, AVEL, and
+  on-demand pixel evidence.
+- Tokenizer-specific context cost and evidence-citation measurements.
 - Correction propagation and evidence-retrieval latency benchmarks.
 - ONVIF object trees, rules, events, and sensor metadata.
 - OpenLABEL actions, events, relations, polygons, and 3D geometry.

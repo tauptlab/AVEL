@@ -1,0 +1,734 @@
+{
+  "avel_eval": "0.1",
+  "corpus_id": "avel-synthetic-equivalence-0.1",
+  "evidence_level": "E1",
+  "provenance": {
+    "kind": "synthetic",
+    "license": "Apache-2.0"
+  },
+  "environment": {
+    "node": "v22.23.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX"
+  },
+  "summary": {
+    "passed": true,
+    "scenarios": 4,
+    "passed_scenarios": 4,
+    "gold_observations": 16,
+    "matched_observations": 16,
+    "observation_precision": 1,
+    "observation_recall": 1,
+    "observation_f1": 1,
+    "bbox_mean_iou": 0.999999,
+    "temporal_mae_ms": 0,
+    "confidence_mae": 0,
+    "attribute_f1": 1,
+    "evidence_grounding_rate": 1,
+    "identity_consistency": 1,
+    "schema_valid_rate": 1,
+    "total_errors": 0,
+    "deterministic_scenarios": 4,
+    "source_bytes": 12194,
+    "avel_jsonl_bytes": 18756
+  },
+  "scenarios": [
+    {
+      "scenario_id": "vehicle-onvif",
+      "format": "onvif",
+      "passed": true,
+      "iterations": 100,
+      "counts": {
+        "gold_observations": 2,
+        "actual_observations": 2,
+        "matched_observations": 2,
+        "expected_boxes": 2,
+        "boxes_at_threshold": 2,
+        "expected_confidences": 2,
+        "expected_attributes": 3,
+        "correct_attributes": 3,
+        "unexpected_attribute_values": 0,
+        "evidence_required": 2,
+        "evidence_grounded": 2,
+        "identity_tracks": 1,
+        "consistent_identity_tracks": 1,
+        "records": 6,
+        "schema_valid_records": 6
+      },
+      "metrics": {
+        "observation_precision": 1,
+        "observation_recall": 1,
+        "observation_f1": 1,
+        "type_accuracy": 1,
+        "bbox_mean_iou": 1,
+        "bbox_iou_pass_rate": 1,
+        "temporal_mae_ms": 0,
+        "temporal_within_tolerance_rate": 1,
+        "confidence_mae": 0,
+        "attribute_precision": 1,
+        "attribute_recall": 1,
+        "attribute_f1": 1,
+        "evidence_grounding_rate": 1,
+        "identity_consistency": 1,
+        "schema_valid_rate": 1
+      },
+      "diagnostics": {
+        "adapter_errors": 0,
+        "adapter_warnings": 0,
+        "schema_errors": 0,
+        "runtime_errors": 0,
+        "runtime_warnings": 0,
+        "total_errors": 0
+      },
+      "determinism": {
+        "repeated_output_identical": true
+      },
+      "sizes": {
+        "source_bytes": 1733,
+        "avel_jsonl_bytes": 2968,
+        "projected_state_bytes": 1653,
+        "bytes_per_gold_observation": 1484
+      },
+      "latency_ms": {
+        "end_to_end_mean": 1.375,
+        "end_to_end_p95": 2.268,
+        "observations_per_second": 1454.564
+      },
+      "thresholds": {
+        "matching_iou_min": 0.1,
+        "matching_time_tolerance_ms": 1000,
+        "bbox_iou_threshold": 0.5,
+        "temporal_tolerance_ms": 40,
+        "observation_f1_min": 1,
+        "type_accuracy_min": 1,
+        "bbox_mean_iou_min": 0.99,
+        "bbox_iou_pass_rate_min": 1,
+        "temporal_mae_ms_max": 1,
+        "temporal_within_tolerance_rate_min": 1,
+        "confidence_mae_max": 0.001,
+        "attribute_f1_min": 1,
+        "evidence_grounding_rate_min": 1,
+        "identity_consistency_min": 1,
+        "schema_valid_rate_min": 1,
+        "max_errors": 0,
+        "determinism_required": true
+      },
+      "gates": {
+        "observation_f1": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "type_accuracy": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "bbox_mean_iou": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 0.99,
+          "applicable": true,
+          "passed": true
+        },
+        "bbox_iou_pass_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "temporal_mae_ms": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "temporal_within_tolerance_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "confidence_mae": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 0.001,
+          "applicable": true,
+          "passed": true
+        },
+        "attribute_f1": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "evidence_grounding_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "identity_consistency": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "schema_valid_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "total_errors": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 0,
+          "applicable": true,
+          "passed": true
+        },
+        "determinism": {
+          "actual": true,
+          "operator": "==",
+          "threshold": true,
+          "applicable": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "scenario_id": "vehicle-openlabel",
+      "format": "openlabel",
+      "passed": true,
+      "iterations": 100,
+      "counts": {
+        "gold_observations": 2,
+        "actual_observations": 2,
+        "matched_observations": 2,
+        "expected_boxes": 2,
+        "boxes_at_threshold": 2,
+        "expected_confidences": 2,
+        "expected_attributes": 3,
+        "correct_attributes": 3,
+        "unexpected_attribute_values": 0,
+        "evidence_required": 2,
+        "evidence_grounded": 2,
+        "identity_tracks": 1,
+        "consistent_identity_tracks": 1,
+        "records": 6,
+        "schema_valid_records": 6
+      },
+      "metrics": {
+        "observation_precision": 1,
+        "observation_recall": 1,
+        "observation_f1": 1,
+        "type_accuracy": 1,
+        "bbox_mean_iou": 0.999996,
+        "bbox_iou_pass_rate": 1,
+        "temporal_mae_ms": 0,
+        "temporal_within_tolerance_rate": 1,
+        "confidence_mae": 0,
+        "attribute_precision": 1,
+        "attribute_recall": 1,
+        "attribute_f1": 1,
+        "evidence_grounding_rate": 1,
+        "identity_consistency": 1,
+        "schema_valid_rate": 1
+      },
+      "diagnostics": {
+        "adapter_errors": 0,
+        "adapter_warnings": 0,
+        "schema_errors": 0,
+        "runtime_errors": 0,
+        "runtime_warnings": 0,
+        "total_errors": 0
+      },
+      "determinism": {
+        "repeated_output_identical": true
+      },
+      "sizes": {
+        "source_bytes": 2700,
+        "avel_jsonl_bytes": 3016,
+        "projected_state_bytes": 1657,
+        "bytes_per_gold_observation": 1508
+      },
+      "latency_ms": {
+        "end_to_end_mean": 0.643,
+        "end_to_end_p95": 1.169,
+        "observations_per_second": 3112.647
+      },
+      "thresholds": {
+        "matching_iou_min": 0.1,
+        "matching_time_tolerance_ms": 1000,
+        "bbox_iou_threshold": 0.5,
+        "temporal_tolerance_ms": 40,
+        "observation_f1_min": 1,
+        "type_accuracy_min": 1,
+        "bbox_mean_iou_min": 0.99,
+        "bbox_iou_pass_rate_min": 1,
+        "temporal_mae_ms_max": 1,
+        "temporal_within_tolerance_rate_min": 1,
+        "confidence_mae_max": 0.001,
+        "attribute_f1_min": 1,
+        "evidence_grounding_rate_min": 1,
+        "identity_consistency_min": 1,
+        "schema_valid_rate_min": 1,
+        "max_errors": 0,
+        "determinism_required": true
+      },
+      "gates": {
+        "observation_f1": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "type_accuracy": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "bbox_mean_iou": {
+          "actual": 0.999996,
+          "operator": ">=",
+          "threshold": 0.99,
+          "applicable": true,
+          "passed": true
+        },
+        "bbox_iou_pass_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "temporal_mae_ms": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "temporal_within_tolerance_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "confidence_mae": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 0.001,
+          "applicable": true,
+          "passed": true
+        },
+        "attribute_f1": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "evidence_grounding_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "identity_consistency": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "schema_valid_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "total_errors": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 0,
+          "applicable": true,
+          "passed": true
+        },
+        "determinism": {
+          "actual": true,
+          "operator": "==",
+          "threshold": true,
+          "applicable": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "scenario_id": "crossing-persons-onvif",
+      "format": "onvif",
+      "passed": true,
+      "iterations": 100,
+      "counts": {
+        "gold_observations": 6,
+        "actual_observations": 6,
+        "matched_observations": 6,
+        "expected_boxes": 6,
+        "boxes_at_threshold": 6,
+        "expected_confidences": 6,
+        "expected_attributes": 6,
+        "correct_attributes": 6,
+        "unexpected_attribute_values": 0,
+        "evidence_required": 6,
+        "evidence_grounded": 6,
+        "identity_tracks": 2,
+        "consistent_identity_tracks": 2,
+        "records": 12,
+        "schema_valid_records": 12
+      },
+      "metrics": {
+        "observation_precision": 1,
+        "observation_recall": 1,
+        "observation_f1": 1,
+        "type_accuracy": 1,
+        "bbox_mean_iou": 1,
+        "bbox_iou_pass_rate": 1,
+        "temporal_mae_ms": 0,
+        "temporal_within_tolerance_rate": 1,
+        "confidence_mae": 0,
+        "attribute_precision": 1,
+        "attribute_recall": 1,
+        "attribute_f1": 1,
+        "evidence_grounding_rate": 1,
+        "identity_consistency": 1,
+        "schema_valid_rate": 1
+      },
+      "diagnostics": {
+        "adapter_errors": 0,
+        "adapter_warnings": 0,
+        "schema_errors": 0,
+        "runtime_errors": 0,
+        "runtime_warnings": 0,
+        "total_errors": 0
+      },
+      "determinism": {
+        "repeated_output_identical": true
+      },
+      "sizes": {
+        "source_bytes": 2518,
+        "avel_jsonl_bytes": 6322,
+        "projected_state_bytes": 2868,
+        "bytes_per_gold_observation": 1053.667
+      },
+      "latency_ms": {
+        "end_to_end_mean": 1.648,
+        "end_to_end_p95": 2.445,
+        "observations_per_second": 3641.568
+      },
+      "thresholds": {
+        "matching_iou_min": 0.1,
+        "matching_time_tolerance_ms": 1000,
+        "bbox_iou_threshold": 0.5,
+        "temporal_tolerance_ms": 40,
+        "observation_f1_min": 1,
+        "type_accuracy_min": 1,
+        "bbox_mean_iou_min": 0.99,
+        "bbox_iou_pass_rate_min": 1,
+        "temporal_mae_ms_max": 1,
+        "temporal_within_tolerance_rate_min": 1,
+        "confidence_mae_max": 0.001,
+        "attribute_f1_min": 1,
+        "evidence_grounding_rate_min": 1,
+        "identity_consistency_min": 1,
+        "schema_valid_rate_min": 1,
+        "max_errors": 0,
+        "determinism_required": true
+      },
+      "gates": {
+        "observation_f1": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "type_accuracy": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "bbox_mean_iou": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 0.99,
+          "applicable": true,
+          "passed": true
+        },
+        "bbox_iou_pass_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "temporal_mae_ms": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "temporal_within_tolerance_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "confidence_mae": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 0.001,
+          "applicable": true,
+          "passed": true
+        },
+        "attribute_f1": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "evidence_grounding_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "identity_consistency": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "schema_valid_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "total_errors": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 0,
+          "applicable": true,
+          "passed": true
+        },
+        "determinism": {
+          "actual": true,
+          "operator": "==",
+          "threshold": true,
+          "applicable": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "scenario_id": "crossing-persons-openlabel",
+      "format": "openlabel",
+      "passed": true,
+      "iterations": 100,
+      "counts": {
+        "gold_observations": 6,
+        "actual_observations": 6,
+        "matched_observations": 6,
+        "expected_boxes": 6,
+        "boxes_at_threshold": 6,
+        "expected_confidences": 6,
+        "expected_attributes": 6,
+        "correct_attributes": 6,
+        "unexpected_attribute_values": 0,
+        "evidence_required": 6,
+        "evidence_grounded": 6,
+        "identity_tracks": 2,
+        "consistent_identity_tracks": 2,
+        "records": 12,
+        "schema_valid_records": 12
+      },
+      "metrics": {
+        "observation_precision": 1,
+        "observation_recall": 1,
+        "observation_f1": 1,
+        "type_accuracy": 1,
+        "bbox_mean_iou": 1,
+        "bbox_iou_pass_rate": 1,
+        "temporal_mae_ms": 0,
+        "temporal_within_tolerance_rate": 1,
+        "confidence_mae": 0,
+        "attribute_precision": 1,
+        "attribute_recall": 1,
+        "attribute_f1": 1,
+        "evidence_grounding_rate": 1,
+        "identity_consistency": 1,
+        "schema_valid_rate": 1
+      },
+      "diagnostics": {
+        "adapter_errors": 0,
+        "adapter_warnings": 0,
+        "schema_errors": 0,
+        "runtime_errors": 0,
+        "runtime_warnings": 0,
+        "total_errors": 0
+      },
+      "determinism": {
+        "repeated_output_identical": true
+      },
+      "sizes": {
+        "source_bytes": 5243,
+        "avel_jsonl_bytes": 6450,
+        "projected_state_bytes": 2878,
+        "bytes_per_gold_observation": 1075
+      },
+      "latency_ms": {
+        "end_to_end_mean": 0.708,
+        "end_to_end_p95": 1.322,
+        "observations_per_second": 8473.391
+      },
+      "thresholds": {
+        "matching_iou_min": 0.1,
+        "matching_time_tolerance_ms": 1000,
+        "bbox_iou_threshold": 0.5,
+        "temporal_tolerance_ms": 40,
+        "observation_f1_min": 1,
+        "type_accuracy_min": 1,
+        "bbox_mean_iou_min": 0.99,
+        "bbox_iou_pass_rate_min": 1,
+        "temporal_mae_ms_max": 1,
+        "temporal_within_tolerance_rate_min": 1,
+        "confidence_mae_max": 0.001,
+        "attribute_f1_min": 1,
+        "evidence_grounding_rate_min": 1,
+        "identity_consistency_min": 1,
+        "schema_valid_rate_min": 1,
+        "max_errors": 0,
+        "determinism_required": true
+      },
+      "gates": {
+        "observation_f1": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "type_accuracy": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "bbox_mean_iou": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 0.99,
+          "applicable": true,
+          "passed": true
+        },
+        "bbox_iou_pass_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "temporal_mae_ms": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "temporal_within_tolerance_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "confidence_mae": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 0.001,
+          "applicable": true,
+          "passed": true
+        },
+        "attribute_f1": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "evidence_grounding_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "identity_consistency": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "schema_valid_rate": {
+          "actual": 1,
+          "operator": ">=",
+          "threshold": 1,
+          "applicable": true,
+          "passed": true
+        },
+        "total_errors": {
+          "actual": 0,
+          "operator": "<=",
+          "threshold": 0,
+          "applicable": true,
+          "passed": true
+        },
+        "determinism": {
+          "actual": true,
+          "operator": "==",
+          "threshold": true,
+          "applicable": true,
+          "passed": true
+        }
+      }
+    }
+  ]
+}

@@ -64,5 +64,7 @@ The benchmark does not yet measure:
 - model comprehension accuracy.
 
 Those require a shared annotated video corpus and task-specific expected
-answers. The current harness establishes exact representation and execution
-metrics on which those evaluations can be built.
+answers. AVEL-Eval now adds synthetic E1 fidelity gates for observations,
+geometry, time, confidence, attributes, evidence, and identity; see
+[`evaluation.md`](evaluation.md). The adapter benchmark remains the narrower
+representation and execution-cost harness.

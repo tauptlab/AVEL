@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:avel:eval-schema:0.1",
+  "title": "AVEL-Eval 0.1 corpus manifest",
+  "description": "A versioned gold corpus and gate contract for evaluating AVEL adapter fidelity.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "avel_eval": {
+      "const": "0.1"
+    },
+    "corpus_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_level": {
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "synthetic",
+            "licensed_real",
+            "mixed"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "license"
+      ]
+    },
+    "default_thresholds": {
+      "$ref": "#/$defs/thresholds"
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scenario"
+      }
+    }
+  },
+  "required": [
+    "avel_eval",
+    "corpus_id",
+    "title",
+    "description",
+    "evidence_level",
+    "provenance",
+    "scenarios"
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$"
+    },
+    "utcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "unitInterval": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "attributeScalar": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attributeValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/attributeScalar"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attributeScalar"
+          },
+          "maxItems": 256
+        }
+      ]
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "matching_iou_min": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "matching_time_tolerance_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bbox_iou_threshold": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "temporal_tolerance_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "observation_f1_min": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "type_accuracy_min": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "bbox_mean_iou_min": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "bbox_iou_pass_rate_min": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "temporal_mae_ms_max": {
+          "type": "number",
+          "minimum": 0
+        },
+        "temporal_within_tolerance_rate_min": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "confidence_mae_max": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "attribute_f1_min": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "evidence_grounding_rate_min": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "identity_consistency_min": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "schema_valid_rate_min": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "max_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "determinism_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "onvifOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "streamId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "sourceUri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sequenceStart": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frameRate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "streamId"
+      ]
+    },
+    "openlabelOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "streamId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "streamUid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "startTime": {
+          "$ref": "#/$defs/utcDateTime"
+        },
+        "sequenceStart": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frameRate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "streamId"
+      ]
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_space": {
+          "const": "normalized"
+        },
+        "xywh": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "coordinate_space",
+        "xywh"
+      ]
+    },
+    "goldObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "track_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_time": {
+          "$ref": "#/$defs/utcDateTime"
+        },
+        "geometry": {
+          "$ref": "#/$defs/geometry"
+        },
+        "confidence": {
+          "$ref": "#/$defs/unitInterval"
+        },
+        "semantic_attributes": {
+          "type": "object",
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/attributeValue"
+          }
+        },
+        "evidence_required": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "track_id",
+        "type",
+        "event_time"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "geometry"
+          ]
+        },
+        {
+          "required": [
+            "semantic_attributes"
+          ]
+        }
+      ]
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "format": {
+          "enum": [
+            "onvif",
+            "openlabel"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_options": {
+          "type": "object"
+        },
+        "gold_observations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/goldObservation"
+          }
+        },
+        "thresholds": {
+          "$ref": "#/$defs/thresholds"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "format",
+        "source",
+        "adapter_options",
+        "gold_observations"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "onvif"
+              }
+            },
+            "required": [
+              "format"
+            ]
+          },
+          "then": {
+            "properties": {
+              "adapter_options": {
+                "$ref": "#/$defs/onvifOptions"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "adapter_options": {
+                "$ref": "#/$defs/openlabelOptions"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

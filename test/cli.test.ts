@@ -15,6 +15,9 @@ const openLabelExamplePath = fileURLToPath(
 const avelExamplePath = fileURLToPath(
   new URL("../../examples/camera.avel.jsonl", import.meta.url),
 );
+const evaluationCorpusPath = fileURLToPath(
+  new URL("../../evaluation/corpus-v0.1.json", import.meta.url),
+);
 
 test("help and invalid commands have stable exit semantics", () => {
   const help = spawnSync(process.execPath, [cliPath], { encoding: "utf8" });
@@ -256,4 +259,55 @@ test("compare verifies equivalent ONVIF and OpenLABEL scenes", () => {
   };
   assert.equal(report.semantics.equivalent, true);
   assert.deepEqual(report.semantics.differences, []);
+});
+
+test("evaluate scores the versioned gold corpus and enforces its gates", () => {
+  const result = spawnSync(
+    process.execPath,
+    [
+      cliPath,
+      "evaluate",
+      evaluationCorpusPath,
+      "--iterations",
+      "1",
+    ],
+    { encoding: "utf8" },
+  );
+
+  assert.equal(result.status, 0);
+  assert.equal(result.stderr, "");
+  const report = JSON.parse(result.stdout) as {
+    avel_eval: string;
+    evidence_level: string;
+    summary: {
+      passed: boolean;
+      scenarios: number;
+      gold_observations: number;
+    };
+  };
+  assert.equal(report.avel_eval, "0.1");
+  assert.equal(report.evidence_level, "E1");
+  assert.equal(report.summary.passed, true);
+  assert.equal(report.summary.scenarios, 4);
+  assert.equal(report.summary.gold_observations, 16);
+});
+
+test("evaluate rejects invalid iteration counts", () => {
+  const result = spawnSync(
+    process.execPath,
+    [
+      cliPath,
+      "evaluate",
+      evaluationCorpusPath,
+      "--iterations",
+      "0",
+    ],
+    { encoding: "utf8" },
+  );
+
+  assert.equal(result.status, 2);
+  assert.match(
+    result.stderr,
+    /--iterations must be an integer between 1 and 10000/u,
+  );
 });

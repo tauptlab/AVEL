@@ -1,0 +1,209 @@
+{
+  "openlabel": {
+    "metadata": {
+      "schema_version": "1.0.0",
+      "name": "Synthetic crossing-person identity scene"
+    },
+    "streams": {
+      "camera": {
+        "type": "camera",
+        "uri": "file:///synthetic/crossing/video.mp4",
+        "stream_properties": {
+          "intrinsics_pinhole": {
+            "width_px": 1000,
+            "height_px": 500
+          }
+        }
+      }
+    },
+    "objects": {
+      "p1": {
+        "name": "person-p1",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 0,
+            "frame_end": 2
+          }
+        ]
+      },
+      "p2": {
+        "name": "person-p2",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 0,
+            "frame_end": 2
+          }
+        ]
+      }
+    },
+    "frames": {
+      "0": {
+        "frame_properties": {
+          "timestamp": "2026-07-27T04:00:00.000Z"
+        },
+        "objects": {
+          "p1": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "person_box",
+                  "val": [150, 150, 100, 100],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "confidence",
+                        "val": 0.95
+                      }
+                    ],
+                    "text": [
+                      {
+                        "name": "class_label",
+                        "val": "Person"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "p2": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "person_box",
+                  "val": [850, 150, 100, 100],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "confidence",
+                        "val": 0.9
+                      }
+                    ],
+                    "text": [
+                      {
+                        "name": "class_label",
+                        "val": "Person"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "frame_properties": {
+          "timestamp": "2026-07-27T04:00:00.040Z"
+        },
+        "objects": {
+          "p1": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "person_box",
+                  "val": [450, 150, 100, 100],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "confidence",
+                        "val": 0.95
+                      }
+                    ],
+                    "text": [
+                      {
+                        "name": "class_label",
+                        "val": "Person"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "p2": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "person_box",
+                  "val": [550, 150, 100, 100],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "confidence",
+                        "val": 0.9
+                      }
+                    ],
+                    "text": [
+                      {
+                        "name": "class_label",
+                        "val": "Person"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "2": {
+        "frame_properties": {
+          "timestamp": "2026-07-27T04:00:00.080Z"
+        },
+        "objects": {
+          "p1": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "person_box",
+                  "val": [750, 150, 100, 100],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "confidence",
+                        "val": 0.95
+                      }
+                    ],
+                    "text": [
+                      {
+                        "name": "class_label",
+                        "val": "Person"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "p2": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "person_box",
+                  "val": [250, 150, 100, 100],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "confidence",
+                        "val": 0.9
+                      }
+                    ],
+                    "text": [
+                      {
+                        "name": "class_label",
+                        "val": "Person"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

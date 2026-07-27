@@ -33,6 +33,28 @@ export {
   type SemanticComparison,
 } from "./comparison.js";
 export {
+  AVEL_EVAL_VERSION,
+  DEFAULT_EVALUATION_THRESHOLDS,
+  bboxIoU,
+  evaluateAdapterScenario,
+  type EvaluationConversion,
+  type EvaluationCounts,
+  type EvaluationGate,
+  type EvaluationGoldObservation,
+  type EvaluationMetrics,
+  type EvaluationOptions,
+  type EvaluationScenario,
+  type EvaluationScenarioReport,
+  type EvaluationThresholds,
+} from "./evaluation.js";
+export {
+  EvaluationManifestError,
+  evaluateCorpus,
+  type EvaluationCorpusManifest,
+  type EvaluationCorpusReport,
+  type EvaluationCorpusScenario,
+} from "./evaluation-runner.js";
+export {
   AvelRuntime,
   type AvelSnapshot,
   type DiagnosticSeverity,

@@ -76,10 +76,13 @@ jobs:
         run: |
           npm run build
           node dist/src/cli.js compare examples/onvif-metadata.xml examples/openlabel-camera.json --stream-id cam:equivalent --width 640 --height 480 --iterations 500 > adapter-comparison.json
+          node dist/src/cli.js evaluate evaluation/corpus-v0.1.json --iterations 100 > avel-evaluation.json
 
-      - name: Upload comparison report
+      - name: Upload quantitative reports
         uses: actions/upload-artifact@v7
         with:
-          name: adapter-comparison-node24-linux
-          path: adapter-comparison.json
+          name: quantitative-reports-node24-linux
+          path: |
+            adapter-comparison.json
+            avel-evaluation.json
           if-no-files-found: error
