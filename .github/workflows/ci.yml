@@ -86,4 +86,6 @@ jobs:
             adapter-comparison.json
             avel-evaluation.json
             benchmarks/ffmpeg-media-evaluation-node22-win32-x64.json
+            benchmarks/real-video-agent-prep-node22-win32-x64.json
+            benchmarks/agent-ab-real-video-node22-win32-x64.json
           if-no-files-found: error

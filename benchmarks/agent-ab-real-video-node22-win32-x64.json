@@ -1,0 +1,724 @@
+{
+  "report_version": "0.1",
+  "experiment_id": "opencv-vtest-hog-agent-ab",
+  "evidence_level": "E3-pilot",
+  "claim_boundary": "One run per model-condition pair on one fixed real-video detector trace. Accuracy is descriptive and not a statistical generalization.",
+  "design": {
+    "conditions": {
+      "source": "minified OpenLABEL source metadata",
+      "avel": "AVEL temporal agent view derived from the same observations"
+    },
+    "models": {
+      "codex": "gpt-5.6-sol",
+      "claude": "sonnet"
+    },
+    "replications_per_model_condition": 1,
+    "question_count": 8,
+    "structured_output_schema_sha256": "8cf15fecae4c48ccb6a40a3037efa009b2217eb9dfe4a2450d99d964cfdab554",
+    "provider_condition_order": {
+      "codex": [
+        "source",
+        "avel"
+      ],
+      "claude": [
+        "avel",
+        "source"
+      ]
+    },
+    "external_tools_disabled": true,
+    "coordinate_semantics_control": "Each condition receives its own equivalent bbox coordinate rule."
+  },
+  "environment": {
+    "node": "v22.23.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "codex_cli": "codex-cli 0.144.4",
+    "claude_code": "2.1.17 (Claude Code)",
+    "tokenizer": {
+      "implementation": "tiktoken",
+      "encoding": "o200k_base"
+    },
+    "actual_models": {
+      "codex": "gpt-5.6-sol",
+      "claude": "claude-sonnet-4-5-20250929"
+    }
+  },
+  "prompts": {
+    "source": {
+      "sha256": "1b375d1d8c77af3a5dd3d09da37168f70c26fce4e3ba37d4b34499282c1aa25e",
+      "bytes": 10856,
+      "o200k_base_tokens": 3338,
+      "representation_bytes": 9385,
+      "representation_o200k_base_tokens": 3025
+    },
+    "avel": {
+      "sha256": "049fb43193b75200c0909ee878a9df89d42d1074f4f1eee5296e55ee12988d18",
+      "bytes": 7277,
+      "o200k_base_tokens": 2183,
+      "representation_bytes": 5816,
+      "representation_o200k_base_tokens": 1868
+    }
+  },
+  "runs": [
+    {
+      "provider": "codex",
+      "condition": "source",
+      "order_index": 0,
+      "prompt": {
+        "sha256": "1b375d1d8c77af3a5dd3d09da37168f70c26fce4e3ba37d4b34499282c1aa25e",
+        "bytes": 10856,
+        "o200k_base_tokens": 3338,
+        "representation_bytes": 9385,
+        "representation_o200k_base_tokens": 3025
+      },
+      "model_result": {
+        "requested_model": "gpt-5.6-sol",
+        "actual_model": "gpt-5.6-sol",
+        "elapsed_ms": 12248.2637,
+        "usage": {
+          "input_tokens": 18133,
+          "cached_input_tokens": 0,
+          "output_tokens": 443,
+          "reasoning_output_tokens": 185
+        },
+        "response": {
+          "answers": [
+            {
+              "question_id": "q1",
+              "answer": "5",
+              "evidence": "frame=50"
+            },
+            {
+              "question_id": "q2",
+              "answer": "50",
+              "evidence": "frame=50"
+            },
+            {
+              "question_id": "q3",
+              "answer": "400,500,700",
+              "evidence": "frame=400|frame=500|frame=700"
+            },
+            {
+              "question_id": "q4",
+              "answer": "person:f0150:d02",
+              "evidence": "frame=150;object=person:f0150:d02"
+            },
+            {
+              "question_id": "q5",
+              "answer": "598,244,74,147",
+              "evidence": "frame=200;object=person:f0200:d00"
+            },
+            {
+              "question_id": "q6",
+              "answer": "person:f0600:d02",
+              "evidence": "frame=600;object=person:f0600:d02"
+            },
+            {
+              "question_id": "q7",
+              "answer": "person:f0700:d00",
+              "evidence": "frame=700;object=person:f0700:d00"
+            },
+            {
+              "question_id": "q8",
+              "answer": "29",
+              "evidence": "frame=0|frame=50|frame=100|frame=150|frame=200|frame=300|frame=400|frame=500|frame=600|frame=700"
+            }
+          ]
+        },
+        "event_count": 4
+      },
+      "score": {
+        "question_count": 8,
+        "answer_correct": 8,
+        "answer_accuracy": 1,
+        "evidence_grounded": 8,
+        "evidence_grounding_rate": 1,
+        "per_question": [
+          {
+            "question_id": "q1",
+            "expected_answer": "5",
+            "actual_answer": "5",
+            "evidence": "frame=50",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q2",
+            "expected_answer": "50",
+            "actual_answer": "50",
+            "evidence": "frame=50",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q3",
+            "expected_answer": "400,500,700",
+            "actual_answer": "400,500,700",
+            "evidence": "frame=400|frame=500|frame=700",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q4",
+            "expected_answer": "person:f0150:d02",
+            "actual_answer": "person:f0150:d02",
+            "evidence": "frame=150;object=person:f0150:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q5",
+            "expected_answer": "598,244,74,147",
+            "actual_answer": "598,244,74,147",
+            "evidence": "frame=200;object=person:f0200:d00",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q6",
+            "expected_answer": "person:f0600:d02",
+            "actual_answer": "person:f0600:d02",
+            "evidence": "frame=600;object=person:f0600:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q7",
+            "expected_answer": "person:f0700:d00",
+            "actual_answer": "person:f0700:d00",
+            "evidence": "frame=700;object=person:f0700:d00",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q8",
+            "expected_answer": "29",
+            "actual_answer": "29",
+            "evidence": "frame=0|frame=50|frame=100|frame=150|frame=200|frame=300|frame=400|frame=500|frame=600|frame=700",
+            "answer_correct": true,
+            "evidence_grounded": true
+          }
+        ]
+      }
+    },
+    {
+      "provider": "codex",
+      "condition": "avel",
+      "order_index": 1,
+      "prompt": {
+        "sha256": "049fb43193b75200c0909ee878a9df89d42d1074f4f1eee5296e55ee12988d18",
+        "bytes": 7277,
+        "o200k_base_tokens": 2183,
+        "representation_bytes": 5816,
+        "representation_o200k_base_tokens": 1868
+      },
+      "model_result": {
+        "requested_model": "gpt-5.6-sol",
+        "actual_model": "gpt-5.6-sol",
+        "elapsed_ms": 15544.8108,
+        "usage": {
+          "input_tokens": 16978,
+          "cached_input_tokens": 0,
+          "output_tokens": 685,
+          "reasoning_output_tokens": 110
+        },
+        "response": {
+          "answers": [
+            {
+              "question_id": "q1",
+              "answer": "5",
+              "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04"
+            },
+            {
+              "question_id": "q2",
+              "answer": "50",
+              "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04"
+            },
+            {
+              "question_id": "q3",
+              "answer": "400,500,700",
+              "evidence": "frame=400;object=person:f0400:d00|frame=400;object=person:f0400:d01|frame=400;object=person:f0400:d02|frame=500;object=person:f0500:d00|frame=500;object=person:f0500:d01|frame=500;object=person:f0500:d02|frame=700;object=person:f0700:d00|frame=700;object=person:f0700:d01|frame=700;object=person:f0700:d02"
+            },
+            {
+              "question_id": "q4",
+              "answer": "person:f0150:d02",
+              "evidence": "frame=150;object=person:f0150:d02"
+            },
+            {
+              "question_id": "q5",
+              "answer": "598,244,74,147",
+              "evidence": "frame=200;object=person:f0200:d00"
+            },
+            {
+              "question_id": "q6",
+              "answer": "person:f0600:d02",
+              "evidence": "frame=600;object=person:f0600:d02"
+            },
+            {
+              "question_id": "q7",
+              "answer": "person:f0700:d00",
+              "evidence": "frame=700;object=person:f0700:d00"
+            },
+            {
+              "question_id": "q8",
+              "answer": "29",
+              "evidence": "frame=0;object=person:f0000:d00|frame=50;object=person:f0050:d00|frame=100;object=person:f0100:d00|frame=150;object=person:f0150:d00|frame=200;object=person:f0200:d00|frame=300;object=person:f0300:d00|frame=400;object=person:f0400:d00|frame=500;object=person:f0500:d00|frame=600;object=person:f0600:d00|frame=700;object=person:f0700:d00"
+            }
+          ]
+        },
+        "event_count": 4
+      },
+      "score": {
+        "question_count": 8,
+        "answer_correct": 8,
+        "answer_accuracy": 1,
+        "evidence_grounded": 8,
+        "evidence_grounding_rate": 1,
+        "per_question": [
+          {
+            "question_id": "q1",
+            "expected_answer": "5",
+            "actual_answer": "5",
+            "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q2",
+            "expected_answer": "50",
+            "actual_answer": "50",
+            "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q3",
+            "expected_answer": "400,500,700",
+            "actual_answer": "400,500,700",
+            "evidence": "frame=400;object=person:f0400:d00|frame=400;object=person:f0400:d01|frame=400;object=person:f0400:d02|frame=500;object=person:f0500:d00|frame=500;object=person:f0500:d01|frame=500;object=person:f0500:d02|frame=700;object=person:f0700:d00|frame=700;object=person:f0700:d01|frame=700;object=person:f0700:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q4",
+            "expected_answer": "person:f0150:d02",
+            "actual_answer": "person:f0150:d02",
+            "evidence": "frame=150;object=person:f0150:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q5",
+            "expected_answer": "598,244,74,147",
+            "actual_answer": "598,244,74,147",
+            "evidence": "frame=200;object=person:f0200:d00",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q6",
+            "expected_answer": "person:f0600:d02",
+            "actual_answer": "person:f0600:d02",
+            "evidence": "frame=600;object=person:f0600:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q7",
+            "expected_answer": "person:f0700:d00",
+            "actual_answer": "person:f0700:d00",
+            "evidence": "frame=700;object=person:f0700:d00",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q8",
+            "expected_answer": "29",
+            "actual_answer": "29",
+            "evidence": "frame=0;object=person:f0000:d00|frame=50;object=person:f0050:d00|frame=100;object=person:f0100:d00|frame=150;object=person:f0150:d00|frame=200;object=person:f0200:d00|frame=300;object=person:f0300:d00|frame=400;object=person:f0400:d00|frame=500;object=person:f0500:d00|frame=600;object=person:f0600:d00|frame=700;object=person:f0700:d00",
+            "answer_correct": true,
+            "evidence_grounded": true
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "condition": "avel",
+      "order_index": 0,
+      "prompt": {
+        "sha256": "049fb43193b75200c0909ee878a9df89d42d1074f4f1eee5296e55ee12988d18",
+        "bytes": 7277,
+        "o200k_base_tokens": 2183,
+        "representation_bytes": 5816,
+        "representation_o200k_base_tokens": 1868
+      },
+      "model_result": {
+        "requested_model": "sonnet",
+        "actual_model": "claude-sonnet-4-5-20250929",
+        "elapsed_ms": 31514.4278,
+        "usage": {
+          "input_tokens": 8,
+          "output_tokens": 1513,
+          "cache_creation_input_tokens": 4429,
+          "cache_read_input_tokens": 32302,
+          "cost_usd": 0.04901835,
+          "effective_input_tokens": 36739
+        },
+        "total_cost_usd": 0.04901835,
+        "response": {
+          "answers": [
+            {
+              "question_id": "q1",
+              "answer": "5",
+              "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04"
+            },
+            {
+              "question_id": "q2",
+              "answer": "50",
+              "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04"
+            },
+            {
+              "question_id": "q3",
+              "answer": "400,500,700",
+              "evidence": "frame=400;object=person:f0400:d00|frame=400;object=person:f0400:d01|frame=400;object=person:f0400:d02|frame=500;object=person:f0500:d00|frame=500;object=person:f0500:d01|frame=500;object=person:f0500:d02|frame=700;object=person:f0700:d00|frame=700;object=person:f0700:d01|frame=700;object=person:f0700:d02"
+            },
+            {
+              "question_id": "q4",
+              "answer": "person:f0150:d02",
+              "evidence": "frame=150;object=person:f0150:d02"
+            },
+            {
+              "question_id": "q5",
+              "answer": "598,244,74,147",
+              "evidence": "frame=200;object=person:f0200:d00"
+            },
+            {
+              "question_id": "q6",
+              "answer": "person:f0600:d02",
+              "evidence": "frame=600;object=person:f0600:d02"
+            },
+            {
+              "question_id": "q7",
+              "answer": "person:f0700:d00",
+              "evidence": "frame=700;object=person:f0700:d00"
+            },
+            {
+              "question_id": "q8",
+              "answer": "29",
+              "evidence": "frame=0;object=person:f0000:d00|frame=0;object=person:f0000:d01|frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04|frame=100;object=person:f0100:d00|frame=100;object=person:f0100:d01|frame=150;object=person:f0150:d00|frame=150;object=person:f0150:d01|frame=150;object=person:f0150:d02|frame=150;object=person:f0150:d03|frame=200;object=person:f0200:d00|frame=200;object=person:f0200:d01|frame=300;object=person:f0300:d00|frame=400;object=person:f0400:d00|frame=400;object=person:f0400:d01|frame=400;object=person:f0400:d02|frame=500;object=person:f0500:d00|frame=500;object=person:f0500:d01|frame=500;object=person:f0500:d02|frame=600;object=person:f0600:d00|frame=600;object=person:f0600:d01|frame=600;object=person:f0600:d02|frame=600;object=person:f0600:d03|frame=700;object=person:f0700:d00|frame=700;object=person:f0700:d01|frame=700;object=person:f0700:d02"
+            }
+          ]
+        },
+        "turns": 2
+      },
+      "score": {
+        "question_count": 8,
+        "answer_correct": 8,
+        "answer_accuracy": 1,
+        "evidence_grounded": 8,
+        "evidence_grounding_rate": 1,
+        "per_question": [
+          {
+            "question_id": "q1",
+            "expected_answer": "5",
+            "actual_answer": "5",
+            "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q2",
+            "expected_answer": "50",
+            "actual_answer": "50",
+            "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q3",
+            "expected_answer": "400,500,700",
+            "actual_answer": "400,500,700",
+            "evidence": "frame=400;object=person:f0400:d00|frame=400;object=person:f0400:d01|frame=400;object=person:f0400:d02|frame=500;object=person:f0500:d00|frame=500;object=person:f0500:d01|frame=500;object=person:f0500:d02|frame=700;object=person:f0700:d00|frame=700;object=person:f0700:d01|frame=700;object=person:f0700:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q4",
+            "expected_answer": "person:f0150:d02",
+            "actual_answer": "person:f0150:d02",
+            "evidence": "frame=150;object=person:f0150:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q5",
+            "expected_answer": "598,244,74,147",
+            "actual_answer": "598,244,74,147",
+            "evidence": "frame=200;object=person:f0200:d00",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q6",
+            "expected_answer": "person:f0600:d02",
+            "actual_answer": "person:f0600:d02",
+            "evidence": "frame=600;object=person:f0600:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q7",
+            "expected_answer": "person:f0700:d00",
+            "actual_answer": "person:f0700:d00",
+            "evidence": "frame=700;object=person:f0700:d00",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q8",
+            "expected_answer": "29",
+            "actual_answer": "29",
+            "evidence": "frame=0;object=person:f0000:d00|frame=0;object=person:f0000:d01|frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04|frame=100;object=person:f0100:d00|frame=100;object=person:f0100:d01|frame=150;object=person:f0150:d00|frame=150;object=person:f0150:d01|frame=150;object=person:f0150:d02|frame=150;object=person:f0150:d03|frame=200;object=person:f0200:d00|frame=200;object=person:f0200:d01|frame=300;object=person:f0300:d00|frame=400;object=person:f0400:d00|frame=400;object=person:f0400:d01|frame=400;object=person:f0400:d02|frame=500;object=person:f0500:d00|frame=500;object=person:f0500:d01|frame=500;object=person:f0500:d02|frame=600;object=person:f0600:d00|frame=600;object=person:f0600:d01|frame=600;object=person:f0600:d02|frame=600;object=person:f0600:d03|frame=700;object=person:f0700:d00|frame=700;object=person:f0700:d01|frame=700;object=person:f0700:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "condition": "source",
+      "order_index": 1,
+      "prompt": {
+        "sha256": "1b375d1d8c77af3a5dd3d09da37168f70c26fce4e3ba37d4b34499282c1aa25e",
+        "bytes": 10856,
+        "o200k_base_tokens": 3338,
+        "representation_bytes": 9385,
+        "representation_o200k_base_tokens": 3025
+      },
+      "model_result": {
+        "requested_model": "sonnet",
+        "actual_model": "claude-sonnet-4-5-20250929",
+        "elapsed_ms": 33905.4837,
+        "usage": {
+          "input_tokens": 8,
+          "output_tokens": 1737,
+          "cache_creation_input_tokens": 6172,
+          "cache_read_input_tokens": 33826,
+          "cost_usd": 0.0593718,
+          "effective_input_tokens": 40006
+        },
+        "total_cost_usd": 0.0593718,
+        "response": {
+          "answers": [
+            {
+              "question_id": "q1",
+              "answer": "5",
+              "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04"
+            },
+            {
+              "question_id": "q2",
+              "answer": "50",
+              "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04"
+            },
+            {
+              "question_id": "q3",
+              "answer": "400,500,700",
+              "evidence": "frame=400;object=person:f0400:d00|frame=400;object=person:f0400:d01|frame=400;object=person:f0400:d02|frame=500;object=person:f0500:d00|frame=500;object=person:f0500:d01|frame=500;object=person:f0500:d02|frame=700;object=person:f0700:d00|frame=700;object=person:f0700:d01|frame=700;object=person:f0700:d02"
+            },
+            {
+              "question_id": "q4",
+              "answer": "person:f0150:d02",
+              "evidence": "frame=150;object=person:f0150:d02"
+            },
+            {
+              "question_id": "q5",
+              "answer": "598,244,74,147",
+              "evidence": "frame=200;object=person:f0200:d00"
+            },
+            {
+              "question_id": "q6",
+              "answer": "person:f0600:d02",
+              "evidence": "frame=600;object=person:f0600:d02"
+            },
+            {
+              "question_id": "q7",
+              "answer": "person:f0700:d00",
+              "evidence": "frame=700;object=person:f0700:d00"
+            },
+            {
+              "question_id": "q8",
+              "answer": "29",
+              "evidence": "frame=0;object=person:f0000:d00|frame=0;object=person:f0000:d01|frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04|frame=100;object=person:f0100:d00|frame=100;object=person:f0100:d01|frame=150;object=person:f0150:d00|frame=150;object=person:f0150:d01|frame=150;object=person:f0150:d02|frame=150;object=person:f0150:d03|frame=200;object=person:f0200:d00|frame=200;object=person:f0200:d01|frame=300;object=person:f0300:d00|frame=400;object=person:f0400:d00|frame=400;object=person:f0400:d01|frame=400;object=person:f0400:d02|frame=500;object=person:f0500:d00|frame=500;object=person:f0500:d01|frame=500;object=person:f0500:d02|frame=600;object=person:f0600:d00|frame=600;object=person:f0600:d01|frame=600;object=person:f0600:d02|frame=600;object=person:f0600:d03|frame=700;object=person:f0700:d00|frame=700;object=person:f0700:d01|frame=700;object=person:f0700:d02"
+            }
+          ]
+        },
+        "turns": 2
+      },
+      "score": {
+        "question_count": 8,
+        "answer_correct": 8,
+        "answer_accuracy": 1,
+        "evidence_grounded": 8,
+        "evidence_grounding_rate": 1,
+        "per_question": [
+          {
+            "question_id": "q1",
+            "expected_answer": "5",
+            "actual_answer": "5",
+            "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q2",
+            "expected_answer": "50",
+            "actual_answer": "50",
+            "evidence": "frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q3",
+            "expected_answer": "400,500,700",
+            "actual_answer": "400,500,700",
+            "evidence": "frame=400;object=person:f0400:d00|frame=400;object=person:f0400:d01|frame=400;object=person:f0400:d02|frame=500;object=person:f0500:d00|frame=500;object=person:f0500:d01|frame=500;object=person:f0500:d02|frame=700;object=person:f0700:d00|frame=700;object=person:f0700:d01|frame=700;object=person:f0700:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q4",
+            "expected_answer": "person:f0150:d02",
+            "actual_answer": "person:f0150:d02",
+            "evidence": "frame=150;object=person:f0150:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q5",
+            "expected_answer": "598,244,74,147",
+            "actual_answer": "598,244,74,147",
+            "evidence": "frame=200;object=person:f0200:d00",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q6",
+            "expected_answer": "person:f0600:d02",
+            "actual_answer": "person:f0600:d02",
+            "evidence": "frame=600;object=person:f0600:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q7",
+            "expected_answer": "person:f0700:d00",
+            "actual_answer": "person:f0700:d00",
+            "evidence": "frame=700;object=person:f0700:d00",
+            "answer_correct": true,
+            "evidence_grounded": true
+          },
+          {
+            "question_id": "q8",
+            "expected_answer": "29",
+            "actual_answer": "29",
+            "evidence": "frame=0;object=person:f0000:d00|frame=0;object=person:f0000:d01|frame=50;object=person:f0050:d00|frame=50;object=person:f0050:d01|frame=50;object=person:f0050:d02|frame=50;object=person:f0050:d03|frame=50;object=person:f0050:d04|frame=100;object=person:f0100:d00|frame=100;object=person:f0100:d01|frame=150;object=person:f0150:d00|frame=150;object=person:f0150:d01|frame=150;object=person:f0150:d02|frame=150;object=person:f0150:d03|frame=200;object=person:f0200:d00|frame=200;object=person:f0200:d01|frame=300;object=person:f0300:d00|frame=400;object=person:f0400:d00|frame=400;object=person:f0400:d01|frame=400;object=person:f0400:d02|frame=500;object=person:f0500:d00|frame=500;object=person:f0500:d01|frame=500;object=person:f0500:d02|frame=600;object=person:f0600:d00|frame=600;object=person:f0600:d01|frame=600;object=person:f0600:d02|frame=600;object=person:f0600:d03|frame=700;object=person:f0700:d00|frame=700;object=person:f0700:d01|frame=700;object=person:f0700:d02",
+            "answer_correct": true,
+            "evidence_grounded": true
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "quality": {
+      "answer_correct": 32,
+      "answer_total": 32,
+      "answer_accuracy": 1,
+      "evidence_grounded": 32,
+      "evidence_total": 32,
+      "evidence_grounding_rate": 1,
+      "per_provider": {
+        "codex": {
+          "source_answer_accuracy": 1,
+          "avel_answer_accuracy": 1,
+          "answer_accuracy_delta": 0,
+          "source_evidence_grounding_rate": 1,
+          "avel_evidence_grounding_rate": 1,
+          "evidence_grounding_delta": 0,
+          "source_elapsed_ms": 12248.2637,
+          "avel_elapsed_ms": 15544.8108
+        },
+        "claude": {
+          "source_answer_accuracy": 1,
+          "avel_answer_accuracy": 1,
+          "answer_accuracy_delta": 0,
+          "source_evidence_grounding_rate": 1,
+          "avel_evidence_grounding_rate": 1,
+          "evidence_grounding_delta": 0,
+          "source_elapsed_ms": 33905.4837,
+          "avel_elapsed_ms": 31514.4278
+        }
+      }
+    },
+    "representation_tokens_o200k_base": {
+      "source": 3025,
+      "avel": 1868,
+      "delta": -1157,
+      "reduction_fraction": 0.3824793388429752
+    },
+    "full_prompt_tokens_o200k_base": {
+      "source": 3338,
+      "avel": 2183,
+      "delta": -1155,
+      "reduction_fraction": 0.34601557819053325
+    },
+    "codex_reported_input_tokens": {
+      "source": 18133,
+      "avel": 16978,
+      "delta": -1155,
+      "reduction_fraction": 0.06369602382396736
+    },
+    "codex_reported_total_tokens": {
+      "source": 18576,
+      "avel": 17663,
+      "delta": -913,
+      "reduction_fraction": 0.04914944013781223
+    },
+    "claude_reported_effective_input_tokens": {
+      "source": 40006,
+      "avel": 36739,
+      "delta": -3267,
+      "reduction_fraction": 0.08166275058741189
+    },
+    "claude_reported_total_tokens": {
+      "source": 41743,
+      "avel": 38252,
+      "delta": -3491,
+      "reduction_fraction": 0.08363078839565916
+    },
+    "claude_reported_cost_usd": {
+      "source": 0.0593718,
+      "avel": 0.04901835,
+      "delta": -0.01035345,
+      "reduction_fraction": 0.17438329307853223
+    },
+    "elapsed_ms": {
+      "codex": {
+        "source": 12248.2637,
+        "avel": 15544.8108,
+        "delta": 3296.5471,
+        "reduction_fraction": -0.2691440338600809
+      },
+      "claude": {
+        "source": 33905.4837,
+        "avel": 31514.4278,
+        "delta": -2391.0558999999957,
+        "reduction_fraction": 0.07052121483227788
+      },
+      "interpretation": "Single-run wall-clock values are informational and may reflect service variance and condition order."
+    }
+  }
+}

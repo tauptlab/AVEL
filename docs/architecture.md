@@ -11,7 +11,9 @@ AVEL separates semantic capture from agent reasoning:
 5. **Exporters** translate AVEL into domain formats or UI overlays.
 
 The 0.1 implementation covers steps 1 through 3 for the object-observation
-subset of ONVIF Scene Description and ASAM OpenLABEL 1.0.0.
+subset of ONVIF Scene Description and ASAM OpenLABEL 1.0.0. It also includes a
+non-normative temporal agent-view prototype for step 4. The projection is not a
+new wire format: AVEL JSONL remains the append-only source of truth.
 
 ## Evidence, state, and event layers
 

@@ -2,6 +2,7 @@ node_modules/
 dist/
 coverage/
 release/
+evaluation/external/
 *.log
 *.tgz
 .DS_Store

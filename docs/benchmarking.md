@@ -54,7 +54,7 @@ they remain tiny conformance fixtures. Their size ratios and timings MUST NOT be
 presented as general evidence that one source format is more compact, faster,
 or semantically complete.
 
-The benchmark does not yet measure:
+The adapter microbenchmark does not measure:
 
 - tokenizer-specific token counts;
 - question-answer recall;
@@ -63,11 +63,12 @@ The benchmark does not yet measure:
 - evidence retrieval latency;
 - model comprehension accuracy.
 
-Those require a shared annotated video corpus and task-specific expected
-answers. AVEL-Eval now adds synthetic E1 fidelity gates for observations,
-geometry, time, confidence, attributes, evidence, and identity; see
-[`evaluation.md`](evaluation.md). The adapter benchmark remains the narrower
-representation and execution-cost harness.
+The separate real-video pilot now measures tokenizer counts and fixed-question
+answers on one detector trace, but it is not a substitute for a shared,
+independently annotated corpus. AVEL-Eval adds synthetic E1 fidelity gates for
+observations, geometry, time, confidence, attributes, evidence, and identity;
+see [`evaluation.md`](evaluation.md). The adapter benchmark remains the
+narrower representation and execution-cost harness.
 
 The FFmpeg media experiment in that document measures a separate path:
 encoded H.264 generation, frame timestamp probing, complete RGB24 decode,

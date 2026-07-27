@@ -64,6 +64,8 @@ flowchart LR
 - Equivalent-scene semantic comparison across source formats.
 - Versioned AVEL-Eval gold corpus with fidelity and regression gates.
 - Exact representation-size and conversion/validation/projection benchmarks.
+- Deterministic temporal agent view for compact multi-frame prompt context.
+- FFmpeg/OpenCV real-video pilot and fixed-question Codex/Claude A/B harness.
 - TypeScript library, CLI, package exports, and consumer-install smoke test.
 
 ## Installation
@@ -239,6 +241,39 @@ a controlled scene—not natural-scene detector accuracy, model-token savings,
 or better agent answers. See the
 [full methodology](docs/evaluation.md#ffmpeg-pixel-grounded-media-experiment)
 and [machine-readable report](benchmarks/ffmpeg-media-evaluation-node22-win32-x64.json).
+
+### Real-video token and agent pilot
+
+The external-media pilot pins OpenCV's 795-frame `vtest.avi` by SHA-256,
+decodes ten frames with FFmpeg 8.1, and runs OpenCV 4.12's fixed HOG people
+detector. The resulting 29 observations survive OpenLABEL-to-AVEL conversion
+and temporal agent projection with exact per-frame counts, boxes, and scores
+and no adapter, schema, or runtime errors.
+
+The detector itself is the limiting factor. A single-review visual audit found
+precision `0.9655`, recall `0.4912`, and F1 `0.6512`. AVEL preserved the trace;
+it did not recover the 29 missed people.
+
+On eight fixed metadata questions, Codex `gpt-5.6-sol` and Claude
+`claude-sonnet-4-5-20250929` both retained perfect answers and evidence checks
+under both conditions:
+
+| Measurement | Minified OpenLABEL | AVEL temporal view | Change |
+| --- | ---: | ---: | ---: |
+| Representation `o200k_base` tokens | 3,025 | 1,868 | -38.25% |
+| Full prompt `o200k_base` tokens | 3,338 | 2,183 | -34.60% |
+| Codex reported input tokens | 18,133 | 16,978 | -6.37% |
+| Claude reported effective input tokens | 40,006 | 36,739 | -8.17% |
+| Answers / evidence checks | 16 / 16 | 16 / 16 | unchanged |
+
+This is a one-video, one-run-per-condition pilot, not a statistical superiority
+claim. Raw AVEL JSONL was larger than the source; the token result depends on
+the non-normative agent projection. Full reproduction instructions, negative
+results, and claim boundaries are in the
+[AVEL-Eval methodology](docs/evaluation.md#real-video-and-agent-ab-pilot).
+Machine-readable results are in the
+[media/conversion report](benchmarks/real-video-agent-prep-node22-win32-x64.json)
+and [combined A/B report](benchmarks/agent-ab-real-video-node22-win32-x64.json).
 
 ## Library API
 

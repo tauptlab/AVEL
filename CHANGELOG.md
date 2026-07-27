@@ -18,6 +18,13 @@ record format.
   coverage, identity F1, ID-switch, and fragmentation diagnostics.
 - Reproducible FFmpeg 8.1 H.264 experiment with decoded-pixel ground truth,
   immutable media/metadata hashes, and representation-effect measurements.
+- Non-normative temporal agent view that groups effective observations by
+  source frame while retaining geometry, semantics, and evidence locators.
+- External real-video FFmpeg/OpenCV pilot with pinned media hash, single-review
+  detector audit, exact OpenLABEL-to-AVEL fidelity checks, and reproducible
+  tokenizer measurements.
+- Fixed-question Codex/Claude A/B harness with structured output, model-reported
+  token/cost capture, counterbalanced condition order, and checked pilot report.
 
 ## [0.1.0] - 2026-07-27
 

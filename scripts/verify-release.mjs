@@ -7,7 +7,7 @@ import {
   rmSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { delimiter, join, resolve } from "node:path";
 
 const repositoryRoot = resolve(import.meta.dirname, "..");
 const temporaryRoot = mkdtempSync(join(tmpdir(), "avel-release-check-"));
@@ -47,6 +47,20 @@ function runNpm(args, cwd) {
   if (npmEntry !== undefined && existsSync(npmEntry)) {
     return run(process.execPath, [npmEntry, ...args], cwd);
   }
+  if (process.platform === "win32") {
+    for (const pathEntry of (process.env.PATH ?? "").split(delimiter)) {
+      const candidate = join(
+        pathEntry,
+        "node_modules",
+        "npm",
+        "bin",
+        "npm-cli.js",
+      );
+      if (existsSync(candidate)) {
+        return run(process.execPath, [candidate, ...args], cwd);
+      }
+    }
+  }
   return run("npm", args, cwd);
 }
 
@@ -80,9 +94,13 @@ try {
     "benchmarks/baseline-node22-win32-x64.json",
     "benchmarks/evaluation-baseline-node22-win32-x64.json",
     "benchmarks/ffmpeg-media-evaluation-node22-win32-x64.json",
+    "benchmarks/real-video-agent-prep-node22-win32-x64.json",
+    "benchmarks/agent-ab-real-video-node22-win32-x64.json",
     "dist/src/index.js",
     "dist/src/index.d.ts",
     "dist/src/cli.js",
+    "dist/src/agent-view.js",
+    "dist/src/agent-view.d.ts",
     "dist/src/evaluation.js",
     "dist/src/evaluation-runner.js",
     "schema/avel-0.1.schema.json",
@@ -94,14 +112,26 @@ try {
     "evaluation/corpus-v0.1.json",
     "evaluation/fixtures/crossing-persons.onvif.xml",
     "evaluation/fixtures/crossing-persons.openlabel.json",
+    "evaluation/fixtures/opencv-vtest-hog.openlabel.json",
     "evaluation/media/ffmpeg-crossing-markers-h264.mp4",
     "evaluation/media/ffmpeg-crossing-markers.openlabel.json",
+    "evaluation/real-video/opencv-vtest-rd-v0.1.json",
+    "evaluation/real-video/requirements.txt",
     "examples/onvif-metadata.xml",
     "examples/openlabel-camera.json",
   ];
   for (const required of requiredFiles) {
     assert.equal(paths.has(required), true, `package is missing ${required}`);
   }
+  assert.equal(
+    [...paths].some((path) => path.startsWith("evaluation/external/")),
+    false,
+    "package must exclude downloaded media and local Python environments",
+  );
+  assert.ok(
+    descriptor.unpackedSize < 5_000_000,
+    `package unpacked size is unexpectedly large: ${descriptor.unpackedSize}`,
+  );
 
   const tarball = join(temporaryRoot, descriptor.filename);
   assert.equal(existsSync(tarball), true);
@@ -121,6 +151,7 @@ try {
         'if (typeof api.compareAdapters !== "function") process.exit(1);',
         'if (typeof api.evaluateCorpus !== "function") process.exit(1);',
         'if (typeof api.evaluateAdapterScenario !== "function") process.exit(1);',
+        'if (typeof api.createTemporalAgentView !== "function") process.exit(1);',
         'const evalApi = await import("avel-lang/evaluation");',
         'if (typeof evalApi.evaluateCorpus !== "function") process.exit(1);',
       ].join(" "),

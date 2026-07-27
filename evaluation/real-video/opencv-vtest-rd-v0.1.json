@@ -1,0 +1,531 @@
+{
+  "version": "0.1",
+  "experiment_id": "opencv-vtest-hog-agent-ab",
+  "evidence_level": "E1-real-media-pilot",
+  "claim_boundary": "A single-review real-video pilot. It evaluates FFmpeg decoding, a fixed HOG detector, metadata-to-AVEL fidelity, representation tokens, and fixed-question agent comprehension. It is not an independently annotated E2 detector benchmark.",
+  "media": {
+    "name": "OpenCV vtest.avi",
+    "download_url": "https://raw.githubusercontent.com/opencv/opencv/70fc3465808d801c36eb6930591df5e362ec74ab/samples/data/vtest.avi",
+    "source_repository": "https://github.com/opencv/opencv",
+    "source_commit": "70fc3465808d801c36eb6930591df5e362ec74ab",
+    "asset_added_commit": "5728f796f6860246134066b4338c31c612adde77",
+    "redistribution": "not-redistributed-by-avel",
+    "sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+    "bytes": 8131690,
+    "codec": "msmpeg4v3",
+    "pixel_format": "yuv420p",
+    "width": 768,
+    "height": 576,
+    "frame_rate": 10,
+    "duration_seconds": 79.5,
+    "frame_count": 795
+  },
+  "sampling": {
+    "decoder": "FFmpeg 8.1",
+    "pixel_format": "rgb24 PNG",
+    "frames": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "detector": {
+    "implementation": "OpenCV HOGDescriptor default people detector",
+    "opencv_version": "4.12.0",
+    "win_stride": [
+      8,
+      8
+    ],
+    "padding": [
+      8,
+      8
+    ],
+    "scale": 1.05,
+    "tracking": false,
+    "score_semantics": "raw SVM decision score; not a calibrated probability"
+  },
+  "artifacts": {
+    "generated_openlabel_sha256": "2d561d3fa93fd1039479106e0630a0b929dcb85e171b1cb29e1aa4ca304bf3ef"
+  },
+  "visual_audit": {
+    "reviewer_count": 1,
+    "policy": "Count a person when the head and torso are visible or the body is otherwise unambiguous. A HOG box is a true positive only when it localizes one such person; duplicate or scene-scale boxes are false positives.",
+    "frames": [
+      {
+        "frame": 0,
+        "visible_persons": 3,
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 1
+      },
+      {
+        "frame": 50,
+        "visible_persons": 5,
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      {
+        "frame": 100,
+        "visible_persons": 6,
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 4
+      },
+      {
+        "frame": 150,
+        "visible_persons": 9,
+        "true_positives": 3,
+        "false_positives": 1,
+        "false_negatives": 6
+      },
+      {
+        "frame": 200,
+        "visible_persons": 7,
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 5
+      },
+      {
+        "frame": 300,
+        "visible_persons": 6,
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 5
+      },
+      {
+        "frame": 400,
+        "visible_persons": 3,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      {
+        "frame": 500,
+        "visible_persons": 4,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 1
+      },
+      {
+        "frame": 600,
+        "visible_persons": 6,
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 2
+      },
+      {
+        "frame": 700,
+        "visible_persons": 8,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 5
+      }
+    ]
+  },
+  "detector_baseline": {
+    "bbox_component_tolerance_pixels": 1,
+    "score_tolerance": 0.02,
+    "frames": [
+      {
+        "frame": 0,
+        "detections": [
+          {
+            "xywh": [
+              622,
+              157,
+              97,
+              194
+            ],
+            "raw_score": 0.890547
+          },
+          {
+            "xywh": [
+              232,
+              190,
+              73,
+              145
+            ],
+            "raw_score": 2.002606
+          }
+        ]
+      },
+      {
+        "frame": 50,
+        "detections": [
+          {
+            "xywh": [
+              655,
+              239,
+              77,
+              153
+            ],
+            "raw_score": 1.841377
+          },
+          {
+            "xywh": [
+              491,
+              196,
+              69,
+              139
+            ],
+            "raw_score": 3.111368
+          },
+          {
+            "xywh": [
+              414,
+              130,
+              68,
+              136
+            ],
+            "raw_score": 1.002873
+          },
+          {
+            "xywh": [
+              534,
+              194,
+              67,
+              133
+            ],
+            "raw_score": 1.637554
+          },
+          {
+            "xywh": [
+              352,
+              154,
+              66,
+              131
+            ],
+            "raw_score": 1.178639
+          }
+        ]
+      },
+      {
+        "frame": 100,
+        "detections": [
+          {
+            "xywh": [
+              562,
+              103,
+              79,
+              157
+            ],
+            "raw_score": 1.219781
+          },
+          {
+            "xywh": [
+              327,
+              150,
+              76,
+              151
+            ],
+            "raw_score": 1.806447
+          }
+        ]
+      },
+      {
+        "frame": 150,
+        "detections": [
+          {
+            "xywh": [
+              520,
+              16,
+              179,
+              357
+            ],
+            "raw_score": 0.539036
+          },
+          {
+            "xywh": [
+              418,
+              160,
+              69,
+              138
+            ],
+            "raw_score": 1.140217
+          },
+          {
+            "xywh": [
+              370,
+              173,
+              65,
+              130
+            ],
+            "raw_score": 0.96919
+          },
+          {
+            "xywh": [
+              571,
+              206,
+              67,
+              133
+            ],
+            "raw_score": 2.155596
+          }
+        ]
+      },
+      {
+        "frame": 200,
+        "detections": [
+          {
+            "xywh": [
+              686,
+              229,
+              74,
+              149
+            ],
+            "raw_score": 1.243262
+          },
+          {
+            "xywh": [
+              598,
+              244,
+              74,
+              147
+            ],
+            "raw_score": 3.974837
+          }
+        ]
+      },
+      {
+        "frame": 300,
+        "detections": [
+          {
+            "xywh": [
+              288,
+              151,
+              85,
+              170
+            ],
+            "raw_score": 1.394137
+          }
+        ]
+      },
+      {
+        "frame": 400,
+        "detections": [
+          {
+            "xywh": [
+              679,
+              285,
+              75,
+              149
+            ],
+            "raw_score": 2.718757
+          },
+          {
+            "xywh": [
+              566,
+              89,
+              70,
+              139
+            ],
+            "raw_score": 1.230794
+          },
+          {
+            "xywh": [
+              254,
+              172,
+              68,
+              136
+            ],
+            "raw_score": 1.569302
+          }
+        ]
+      },
+      {
+        "frame": 500,
+        "detections": [
+          {
+            "xywh": [
+              553,
+              264,
+              74,
+              149
+            ],
+            "raw_score": 1.609794
+          },
+          {
+            "xywh": [
+              542,
+              223,
+              70,
+              139
+            ],
+            "raw_score": 1.205392
+          },
+          {
+            "xywh": [
+              595,
+              258,
+              67,
+              134
+            ],
+            "raw_score": 3.404912
+          }
+        ]
+      },
+      {
+        "frame": 600,
+        "detections": [
+          {
+            "xywh": [
+              619,
+              286,
+              74,
+              147
+            ],
+            "raw_score": 4.730553
+          },
+          {
+            "xywh": [
+              433,
+              281,
+              80,
+              160
+            ],
+            "raw_score": 0.666765
+          },
+          {
+            "xywh": [
+              654,
+              184,
+              69,
+              139
+            ],
+            "raw_score": 1.835334
+          },
+          {
+            "xywh": [
+              546,
+              177,
+              70,
+              139
+            ],
+            "raw_score": 2.374479
+          }
+        ]
+      },
+      {
+        "frame": 700,
+        "detections": [
+          {
+            "xywh": [
+              82,
+              266,
+              79,
+              157
+            ],
+            "raw_score": 2.941348
+          },
+          {
+            "xywh": [
+              345,
+              143,
+              69,
+              138
+            ],
+            "raw_score": 1.942012
+          },
+          {
+            "xywh": [
+              259,
+              178,
+              71,
+              142
+            ],
+            "raw_score": 1.294966
+          }
+        ]
+      }
+    ]
+  },
+  "agent_questions": [
+    {
+      "question_id": "q1",
+      "question": "How many detector observations are recorded at frame 50? Answer as an integer.",
+      "expected_answer": "5",
+      "evidence_terms": [
+        "50"
+      ]
+    },
+    {
+      "question_id": "q2",
+      "question": "Which sampled frame has the largest number of detector observations? Answer as one frame number.",
+      "expected_answer": "50",
+      "evidence_terms": [
+        "50"
+      ]
+    },
+    {
+      "question_id": "q3",
+      "question": "Which sampled frames have exactly three detector observations? Answer as ascending comma-separated frame numbers with no spaces.",
+      "expected_answer": "400,500,700",
+      "evidence_terms": [
+        "400",
+        "500",
+        "700"
+      ]
+    },
+    {
+      "question_id": "q4",
+      "question": "Which source object ID has the largest bbox area? Answer with the object ID only.",
+      "expected_answer": "person:f0150:d02",
+      "evidence_terms": [
+        "150",
+        "person:f0150:d02"
+      ]
+    },
+    {
+      "question_id": "q5",
+      "question": "What is the top-left xywh bbox for source object person:f0200:d00? Answer as four comma-separated integers with no spaces.",
+      "expected_answer": "598,244,74,147",
+      "evidence_terms": [
+        "200",
+        "person:f0200:d00"
+      ]
+    },
+    {
+      "question_id": "q6",
+      "question": "Which source object ID has the highest raw HOG score? Answer with the object ID only.",
+      "expected_answer": "person:f0600:d02",
+      "evidence_terms": [
+        "600",
+        "person:f0600:d02"
+      ]
+    },
+    {
+      "question_id": "q7",
+      "question": "Which source object ID has the smallest bbox x coordinate over all sampled frames? Answer with the object ID only.",
+      "expected_answer": "person:f0700:d00",
+      "evidence_terms": [
+        "700",
+        "person:f0700:d00"
+      ]
+    },
+    {
+      "question_id": "q8",
+      "question": "How many detector observations are recorded across all sampled frames? Answer as an integer.",
+      "expected_answer": "29",
+      "evidence_terms": [
+        "0",
+        "50",
+        "100",
+        "150",
+        "200",
+        "300",
+        "400",
+        "500",
+        "600",
+        "700"
+      ]
+    }
+  ]
+}

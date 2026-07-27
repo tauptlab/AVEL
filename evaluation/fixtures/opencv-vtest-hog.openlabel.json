@@ -1,0 +1,1053 @@
+{
+  "openlabel": {
+    "metadata": {
+      "schema_version": "1.0.0",
+      "name": "AVEL OpenCV vtest HOG real-video pilot",
+      "comment": "Detector metadata derived locally from FFmpeg-decoded frames; source video is not redistributed."
+    },
+    "streams": {
+      "camera": {
+        "type": "camera",
+        "uri": "https://raw.githubusercontent.com/opencv/opencv/70fc3465808d801c36eb6930591df5e362ec74ab/samples/data/vtest.avi",
+        "description": "OpenCV vtest.avi",
+        "stream_properties": {
+          "intrinsics_pinhole": {
+            "width_px": 768,
+            "height_px": 576
+          }
+        }
+      }
+    },
+    "objects": {
+      "person:f0000:d00": {
+        "name": "person:f0000:d00",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 0,
+            "frame_end": 0
+          }
+        ]
+      },
+      "person:f0000:d01": {
+        "name": "person:f0000:d01",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 0,
+            "frame_end": 0
+          }
+        ]
+      },
+      "person:f0050:d00": {
+        "name": "person:f0050:d00",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 50,
+            "frame_end": 50
+          }
+        ]
+      },
+      "person:f0050:d01": {
+        "name": "person:f0050:d01",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 50,
+            "frame_end": 50
+          }
+        ]
+      },
+      "person:f0050:d02": {
+        "name": "person:f0050:d02",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 50,
+            "frame_end": 50
+          }
+        ]
+      },
+      "person:f0050:d03": {
+        "name": "person:f0050:d03",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 50,
+            "frame_end": 50
+          }
+        ]
+      },
+      "person:f0050:d04": {
+        "name": "person:f0050:d04",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 50,
+            "frame_end": 50
+          }
+        ]
+      },
+      "person:f0100:d00": {
+        "name": "person:f0100:d00",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 100,
+            "frame_end": 100
+          }
+        ]
+      },
+      "person:f0100:d01": {
+        "name": "person:f0100:d01",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 100,
+            "frame_end": 100
+          }
+        ]
+      },
+      "person:f0150:d00": {
+        "name": "person:f0150:d00",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 150,
+            "frame_end": 150
+          }
+        ]
+      },
+      "person:f0150:d01": {
+        "name": "person:f0150:d01",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 150,
+            "frame_end": 150
+          }
+        ]
+      },
+      "person:f0150:d02": {
+        "name": "person:f0150:d02",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 150,
+            "frame_end": 150
+          }
+        ]
+      },
+      "person:f0150:d03": {
+        "name": "person:f0150:d03",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 150,
+            "frame_end": 150
+          }
+        ]
+      },
+      "person:f0200:d00": {
+        "name": "person:f0200:d00",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 200,
+            "frame_end": 200
+          }
+        ]
+      },
+      "person:f0200:d01": {
+        "name": "person:f0200:d01",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 200,
+            "frame_end": 200
+          }
+        ]
+      },
+      "person:f0300:d00": {
+        "name": "person:f0300:d00",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 300,
+            "frame_end": 300
+          }
+        ]
+      },
+      "person:f0400:d00": {
+        "name": "person:f0400:d00",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 400,
+            "frame_end": 400
+          }
+        ]
+      },
+      "person:f0400:d01": {
+        "name": "person:f0400:d01",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 400,
+            "frame_end": 400
+          }
+        ]
+      },
+      "person:f0400:d02": {
+        "name": "person:f0400:d02",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 400,
+            "frame_end": 400
+          }
+        ]
+      },
+      "person:f0500:d00": {
+        "name": "person:f0500:d00",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 500,
+            "frame_end": 500
+          }
+        ]
+      },
+      "person:f0500:d01": {
+        "name": "person:f0500:d01",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 500,
+            "frame_end": 500
+          }
+        ]
+      },
+      "person:f0500:d02": {
+        "name": "person:f0500:d02",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 500,
+            "frame_end": 500
+          }
+        ]
+      },
+      "person:f0600:d00": {
+        "name": "person:f0600:d00",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 600,
+            "frame_end": 600
+          }
+        ]
+      },
+      "person:f0600:d01": {
+        "name": "person:f0600:d01",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 600,
+            "frame_end": 600
+          }
+        ]
+      },
+      "person:f0600:d02": {
+        "name": "person:f0600:d02",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 600,
+            "frame_end": 600
+          }
+        ]
+      },
+      "person:f0600:d03": {
+        "name": "person:f0600:d03",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 600,
+            "frame_end": 600
+          }
+        ]
+      },
+      "person:f0700:d00": {
+        "name": "person:f0700:d00",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 700,
+            "frame_end": 700
+          }
+        ]
+      },
+      "person:f0700:d01": {
+        "name": "person:f0700:d01",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 700,
+            "frame_end": 700
+          }
+        ]
+      },
+      "person:f0700:d02": {
+        "name": "person:f0700:d02",
+        "type": "person",
+        "frame_intervals": [
+          {
+            "frame_start": 700,
+            "frame_end": 700
+          }
+        ]
+      }
+    },
+    "frames": {
+      "0": {
+        "frame_properties": {
+          "timestamp": "2026-01-01T00:00:00.000Z"
+        },
+        "objects": {
+          "person:f0000:d00": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    268.5,
+                    262.5,
+                    73,
+                    145
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 2.002606
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0000:d01": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    670.5,
+                    254,
+                    97,
+                    194
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 0.890547
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "50": {
+        "frame_properties": {
+          "timestamp": "2026-01-01T00:00:05.000Z"
+        },
+        "objects": {
+          "person:f0050:d00": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    385,
+                    219.5,
+                    66,
+                    131
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.178639
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0050:d01": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    448,
+                    198,
+                    68,
+                    136
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.002873
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0050:d02": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    525.5,
+                    265.5,
+                    69,
+                    139
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 3.111368
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0050:d03": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    567.5,
+                    260.5,
+                    67,
+                    133
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.637554
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0050:d04": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    693.5,
+                    315.5,
+                    77,
+                    153
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.841377
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "100": {
+        "frame_properties": {
+          "timestamp": "2026-01-01T00:00:10.000Z"
+        },
+        "objects": {
+          "person:f0100:d00": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    365,
+                    225.5,
+                    76,
+                    151
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.806447
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0100:d01": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    601.5,
+                    181.5,
+                    79,
+                    157
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.219781
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "150": {
+        "frame_properties": {
+          "timestamp": "2026-01-01T00:00:15.000Z"
+        },
+        "objects": {
+          "person:f0150:d00": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    402.5,
+                    238,
+                    65,
+                    130
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 0.96919
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0150:d01": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    452.5,
+                    229,
+                    69,
+                    138
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.140217
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0150:d02": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    609.5,
+                    194.5,
+                    179,
+                    357
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 0.539036
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0150:d03": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    604.5,
+                    272.5,
+                    67,
+                    133
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 2.155596
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "200": {
+        "frame_properties": {
+          "timestamp": "2026-01-01T00:00:20.000Z"
+        },
+        "objects": {
+          "person:f0200:d00": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    635,
+                    317.5,
+                    74,
+                    147
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 3.974837
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0200:d01": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    723,
+                    303.5,
+                    74,
+                    149
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.243262
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "300": {
+        "frame_properties": {
+          "timestamp": "2026-01-01T00:00:30.000Z"
+        },
+        "objects": {
+          "person:f0300:d00": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    330.5,
+                    236,
+                    85,
+                    170
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.394137
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "400": {
+        "frame_properties": {
+          "timestamp": "2026-01-01T00:00:40.000Z"
+        },
+        "objects": {
+          "person:f0400:d00": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    288,
+                    240,
+                    68,
+                    136
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.569302
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0400:d01": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    601,
+                    158.5,
+                    70,
+                    139
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.230794
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0400:d02": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    716.5,
+                    359.5,
+                    75,
+                    149
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 2.718757
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "500": {
+        "frame_properties": {
+          "timestamp": "2026-01-01T00:00:50.000Z"
+        },
+        "objects": {
+          "person:f0500:d00": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    577,
+                    292.5,
+                    70,
+                    139
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.205392
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0500:d01": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    590,
+                    338.5,
+                    74,
+                    149
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.609794
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0500:d02": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    628.5,
+                    325,
+                    67,
+                    134
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 3.404912
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "600": {
+        "frame_properties": {
+          "timestamp": "2026-01-01T00:01:00.000Z"
+        },
+        "objects": {
+          "person:f0600:d00": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    473,
+                    361,
+                    80,
+                    160
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 0.666765
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0600:d01": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    581,
+                    246.5,
+                    70,
+                    139
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 2.374479
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0600:d02": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    656,
+                    359.5,
+                    74,
+                    147
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 4.730553
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0600:d03": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    688.5,
+                    253.5,
+                    69,
+                    139
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.835334
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "700": {
+        "frame_properties": {
+          "timestamp": "2026-01-01T00:01:10.000Z"
+        },
+        "objects": {
+          "person:f0700:d00": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    121.5,
+                    344.5,
+                    79,
+                    157
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 2.941348
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0700:d01": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    294.5,
+                    249,
+                    71,
+                    142
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.294966
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "person:f0700:d02": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "hog_person_box",
+                  "val": [
+                    379.5,
+                    212,
+                    69,
+                    138
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "hog_score_raw",
+                        "val": 1.942012
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

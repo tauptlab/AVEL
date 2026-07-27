@@ -213,6 +213,119 @@ The immutable inputs and full machine-readable result are
 `benchmarks/ffmpeg-media-evaluation-node22-win32-x64.json`. SHA-256 hashes
 protect the checked-in media and metadata; timing remains informational.
 
+## Real-video and agent A/B pilot
+
+The natural-scene pilot adds two deliberately separated measurements:
+
+1. **pixel-to-metadata:** FFmpeg decodes selected frames from a real video and
+   a pinned OpenCV HOG detector emits person boxes; and
+2. **metadata-to-agent:** the same 29 detector observations are presented as
+   either minified OpenLABEL or an AVEL temporal agent view.
+
+The source is OpenCV's `samples/data/vtest.avi` at commit
+`70fc3465808d801c36eb6930591df5e362ec74ab`. AVEL does not redistribute the
+video because the asset's individual redistribution provenance is not asserted
+by this project. The runner downloads it on demand and rejects any file that
+does not match SHA-256
+`45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf`.
+The checked-in OpenLABEL fixture contains detector metadata only.
+
+### Reproduce the media stage
+
+Use Python 3.11 for the pinned OpenCV wheel:
+
+```powershell
+py -3.11 -m venv evaluation/external/python-env311
+evaluation\external\python-env311\Scripts\pip.exe install `
+  -r evaluation\real-video\requirements.txt
+
+$env:AVEL_FFMPEG_DIR = 'C:\Users\nbware\Documents\ffmpeg-8.1\bin'
+$env:AVEL_PYTHON = (
+  Resolve-Path evaluation\external\python-env311\Scripts\python.exe
+).Path
+npm run evaluation:real-video
+```
+
+The pinned Windows run verified:
+
+| Measurement | Result |
+| --- | ---: |
+| Source video | 768x576, 10 fps, 79.5 s, 795 frames |
+| FFmpeg-decoded sample | 10 frames |
+| Repeatable HOG detections | 29 / 29 |
+| Maximum repeat-run bbox / score drift | 0 px / 0 |
+| OpenLABEL / AVEL / agent-view observations | 29 / 29 / 29 |
+| Per-frame counts and bbox/score values | exact |
+| Adapter / schema / runtime errors | 0 / 0 / 0 |
+
+One reviewer also audited the decoded frames against the detector boxes. Under
+the documented visible-person policy, HOG produced 28 true positives, one
+false positive, and 29 false negatives: precision `0.9655`, recall `0.4912`,
+and F1 `0.6512`. This is useful negative evidence. AVEL preserves the detector
+trace exactly, but it cannot repair upstream misses.
+
+### Token and fixed-question A/B
+
+The A/B prompt asks eight fixed questions about counts, extrema, IDs, boxes,
+scores, and evidence locators. Both conditions receive an equivalent
+coordinate legend: OpenLABEL center-based `bbox val` on the source side and
+top-left `bbox_xywh` on the AVEL side. Tools and external retrieval are
+disabled. Codex runs source then AVEL; Claude runs AVEL then source to
+counterbalance condition order across providers.
+
+Run a free local dry inspection before making live model calls:
+
+```powershell
+npm run evaluation:agent-ab:dry
+node scripts/run-agent-ab-evaluation.mjs `
+  --providers codex `
+  --report benchmarks/agent-ab-codex-pilot-node22-win32-x64.json
+node scripts/run-agent-ab-evaluation.mjs `
+  --providers claude `
+  --max-claude-budget 0.25 `
+  --report benchmarks/agent-ab-claude-pilot-node22-win32-x64.json
+node scripts/merge-agent-ab-reports.mjs `
+  --codex benchmarks/agent-ab-codex-pilot-node22-win32-x64.json `
+  --claude benchmarks/agent-ab-claude-pilot-node22-win32-x64.json `
+  --output benchmarks/agent-ab-real-video-node22-win32-x64.json
+```
+
+The checked pilot used Codex `gpt-5.6-sol` and Claude
+`claude-sonnet-4-5-20250929`. Both representations scored all 32 model-question
+pairs and all 32 evidence checks correctly. This establishes task preservation
+for the fixed pilot; it does not establish broad model-quality superiority.
+
+| Cost surface | OpenLABEL | AVEL agent view | Reduction |
+| --- | ---: | ---: | ---: |
+| Representation `o200k_base` tokens | 3,025 | 1,868 | 38.25% |
+| Full prompt `o200k_base` tokens | 3,338 | 2,183 | 34.60% |
+| Codex reported input tokens | 18,133 | 16,978 | 6.37% |
+| Codex reported input + output tokens | 18,576 | 17,663 | 4.91% |
+| Claude reported effective input tokens | 40,006 | 36,739 | 8.17% |
+| Claude reported effective input + output tokens | 41,743 | 38,252 | 8.36% |
+| Claude reported cost | $0.05937 | $0.04902 | 17.44% |
+
+`o200k_base` is a pinned, shared representation proxy; it is not presented as
+Claude's tokenizer. Provider totals are preserved separately from the JSON
+usage reported by each local CLI. This follows the fixed-eval and
+quality/token/latency comparison discipline in
+[OpenAI's model prompt guidance](https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6)
+and avoids substituting character counts for the
+[target-model token accounting described by Anthropic](https://platform.claude.com/docs/en/build-with-claude/token-counting).
+
+The CLI totals include large provider-specific system and cache overhead, so
+their percentage reduction is smaller than the representation-only result.
+The raw AVEL JSONL was `11,280` tokens and the generic runtime snapshot was
+`8,127` tokens—both larger than the `3,025`-token source. The positive result
+therefore belongs specifically to the non-normative temporal agent projection,
+not to raw AVEL JSONL.
+
+Wall-clock results disagreed: AVEL was slower in the single Codex pair and
+faster in the single Claude pair. No latency claim is made. See the
+[media/conversion report](../benchmarks/real-video-agent-prep-node22-win32-x64.json),
+[combined A/B report](../benchmarks/agent-ab-real-video-node22-win32-x64.json),
+and [versioned experiment manifest](../evaluation/real-video/opencv-vtest-rd-v0.1.json).
+
 ## Tracking diagnostics
 
 The additional tracking metrics use these AVEL-Eval definitions:
@@ -246,7 +359,9 @@ proof.
 | E3 | Fixed-model agent-task A/B evaluation comparing source metadata, AVEL, and pixel retrieval |
 | E4 | Multi-site or longitudinal replication with drift and failure analysis |
 
-AVEL-Eval 0.1 currently establishes E1.
+AVEL-Eval 0.1 establishes E1. The real-video/model run is labeled
+`E1-real-media-pilot` and `E3-pilot`, not E2 or full E3, because it has one
+reviewer, one video, one detector trace, and one run per model-condition pair.
 
 ## Methodology lineage
 
@@ -272,11 +387,11 @@ adapter profiles. AVEL-Eval does not redefine those standards.
 
 ## What is not proven yet
 
-E1 does not measure:
+E1 alone does not measure:
 
 - detector precision or recall on natural or unseen pixels;
-- question-answer accuracy or temporal reasoning by an AI agent;
-- tokenizer-specific prompt cost;
+- statistically generalizable question-answer accuracy or temporal reasoning;
+- tokenizer cost across diverse models, tokenizers, scenes, and prompt sizes;
 - evidence retrieval or correction-propagation latency;
 - crowded-scene assignment, occlusion, re-identification, or camera handoff;
 - relations, events, revisions, polygons, or 3D geometry; or

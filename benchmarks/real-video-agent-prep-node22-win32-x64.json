@@ -1,0 +1,177 @@
+{
+  "report_version": "0.1",
+  "experiment_id": "opencv-vtest-hog-agent-ab",
+  "evidence_level": "E1-real-media-pilot",
+  "claim_boundary": "A single-review real-video pilot. It evaluates FFmpeg decoding, a fixed HOG detector, metadata-to-AVEL fidelity, representation tokens, and fixed-question agent comprehension. It is not an independently annotated E2 detector benchmark.",
+  "environment": {
+    "node": "v22.23.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "ffmpeg": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "opencv": "4.12.0",
+    "tokenizer": {
+      "implementation": "tiktoken",
+      "encoding": "o200k_base"
+    }
+  },
+  "source": {
+    "url": "https://raw.githubusercontent.com/opencv/opencv/70fc3465808d801c36eb6930591df5e362ec74ab/samples/data/vtest.avi",
+    "redistribution": "not-redistributed-by-avel",
+    "bytes": 8131690,
+    "sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+    "ffprobe": {
+      "codec": "msmpeg4v3",
+      "pixel_format": "yuv420p",
+      "width": 768,
+      "height": 576,
+      "frame_rate": "10/1",
+      "frame_count": 795,
+      "duration_seconds": 79.5
+    }
+  },
+  "sampled_decode": {
+    "requested_frames": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "elapsed_ms": 356.8584,
+    "frames": [
+      {
+        "frame": 0,
+        "file": "sample-01.png",
+        "bytes": 475072,
+        "sha256": "7f8fc3fc4d6302e6c9d2a0a65d445f3b6da779c8209f3c94d5806f437878cf3e"
+      },
+      {
+        "frame": 50,
+        "file": "sample-02.png",
+        "bytes": 581830,
+        "sha256": "b0a4932e89b60a8585985af7ab5da477dff0398626ae34e38f4df57d6bd2bbc0"
+      },
+      {
+        "frame": 100,
+        "file": "sample-03.png",
+        "bytes": 577853,
+        "sha256": "eec6d257ada0abc1f1e34bea480785ca35a89e1cc30a34e47486ef89ac0a5948"
+      },
+      {
+        "frame": 150,
+        "file": "sample-04.png",
+        "bytes": 584396,
+        "sha256": "6076a838afeea3c1723fc6f52e81469c190b9d754ac636cd9340ce376d3e5e80"
+      },
+      {
+        "frame": 200,
+        "file": "sample-05.png",
+        "bytes": 586614,
+        "sha256": "6d50aea03028f6d89c30a925523ca733133ad0b0db6fa3d04f1fe6b98ee3ac81"
+      },
+      {
+        "frame": 300,
+        "file": "sample-06.png",
+        "bytes": 559636,
+        "sha256": "0a88120dfec5cd192d003792844bd0e5275230a379980ddacf6a2b76000a0bc8"
+      },
+      {
+        "frame": 400,
+        "file": "sample-07.png",
+        "bytes": 570123,
+        "sha256": "985a83e358c9880f6513a7c4e4b726b18950c3cd95857ea3d7194af83f69cf4f"
+      },
+      {
+        "frame": 500,
+        "file": "sample-08.png",
+        "bytes": 542725,
+        "sha256": "7abf74fbf3044c18560bc01a2354b6a94968aa6266a9cc2a1824d3b39c1beaf7"
+      },
+      {
+        "frame": 600,
+        "file": "sample-09.png",
+        "bytes": 561539,
+        "sha256": "9d9a8fdbaa7f885c82ff9ff7625485fb513c5fa3e0dabd50628c9afc134e6295"
+      },
+      {
+        "frame": 700,
+        "file": "sample-10.png",
+        "bytes": 564145,
+        "sha256": "667054870bc07c66037a315b61724e355fbdefdf8a8dd6cd8ed902d48c4922e3"
+      }
+    ]
+  },
+  "detector_repeatability": {
+    "passed": true,
+    "expected_detections": 29,
+    "actual_detections": 29,
+    "maximum_bbox_component_error_pixels": 0,
+    "maximum_score_error": 0,
+    "tolerances": {
+      "bbox_component_pixels": 1,
+      "score": 0.02
+    }
+  },
+  "single_reviewer_visual_audit": {
+    "reviewer_count": 1,
+    "visible_persons": 57,
+    "true_positives": 28,
+    "false_positives": 1,
+    "false_negatives": 29,
+    "precision": 0.9655172413793104,
+    "recall": 0.49122807017543857,
+    "f1": 0.6511627906976745
+  },
+  "conversion_fidelity": {
+    "openlabel_observations": 29,
+    "avel_observations": 29,
+    "agent_view_observations": 29,
+    "per_frame_counts_exact": true,
+    "bbox_and_score_values_exact": true,
+    "adapter_error_count": 0,
+    "adapter_warning_count": 0,
+    "schema_issue_count": 0,
+    "runtime_error_count": 0,
+    "generated_openlabel_sha256": "2d561d3fa93fd1039479106e0630a0b929dcb85e171b1cb29e1aa4ca304bf3ef"
+  },
+  "representations": {
+    "source_openlabel_minified": {
+      "bytes": 9385,
+      "characters": 9385,
+      "o200k_base_tokens": 3025
+    },
+    "avel_jsonl": {
+      "bytes": 35160,
+      "characters": 35160,
+      "o200k_base_tokens": 11280
+    },
+    "avel_runtime_snapshot_minified": {
+      "bytes": 25495,
+      "characters": 25495,
+      "o200k_base_tokens": 8127
+    },
+    "avel_temporal_agent_view_minified": {
+      "bytes": 5816,
+      "characters": 5816,
+      "o200k_base_tokens": 1868
+    }
+  },
+  "primary_ab_representation_delta": {
+    "source": "source_openlabel_minified",
+    "treatment": "avel_temporal_agent_view_minified",
+    "token_delta": -1157,
+    "token_reduction_fraction": 0.3824793388429752
+  },
+  "artifacts": {
+    "generated_openlabel": "vtest-hog.openlabel.json",
+    "generated_avel_jsonl": "vtest-hog.avel.jsonl",
+    "generated_agent_view": "vtest-hog.agent-view.json",
+    "detector_output": "hog-detections.json"
+  }
+}

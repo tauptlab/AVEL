@@ -87,6 +87,15 @@ export {
   type ValidationIssue,
 } from "./types.js";
 export {
+  AVEL_AGENT_VIEW_VERSION,
+  createTemporalAgentView,
+  serializeTemporalAgentView,
+  type AgentViewEvidence,
+  type AgentViewFrame,
+  type AgentViewObservation,
+  type TemporalAgentView,
+} from "./agent-view.js";
+export {
   isAvelRecord,
   validateRecord,
   type RecordValidationResult,
