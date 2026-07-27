@@ -12,7 +12,8 @@ Before the first public package release:
 3. Set the matching SPDX `license` value in `package.json`.
 4. Remove `"private": true`.
 5. Confirm ownership of the `avel-lang` name on npm.
-6. Configure npm trusted publishing or an `NPM_TOKEN` with least privilege.
+6. Configure npm trusted publishing for GitHub repository `tauptlab/AVEL`,
+   workflow `publish.yml`, and the `npm publish` action.
 
 Do not automate npm publication before these decisions are complete.
 
@@ -23,6 +24,7 @@ From a clean checkout:
 ```bash
 npm ci
 npm run release:check
+npm run release:tag-check -- v0.1.0
 npm run benchmark:compare
 npm run release:build
 npm audit --omit=dev
@@ -59,16 +61,25 @@ ignored local `release/` directory.
 2. Wait for all CI matrix and release-check jobs to pass.
 3. Create an annotated tag matching the package version, for example `v0.1.0`.
 4. Push the tag.
-5. Create a GitHub release from that tag using the changelog entry.
-6. Attach the npm tarball and its SHA-256 digest.
+5. Create a draft GitHub release from that tag using the changelog entry.
+6. Publish the GitHub release.
+
+Publishing the GitHub release triggers `.github/workflows/publish.yml`. The
+workflow verifies the tag/package/lockfile/changelog versions, reruns the test
+and package gates, publishes the exact tarball through npm trusted publishing,
+and attaches the tarball plus SHA-256 digest to the GitHub release.
 
 ## npm publication
 
-Publish only from the verified tag or GitHub release workflow:
+The automated workflow publishes only from the verified GitHub release tag:
 
 ```bash
-npm publish --provenance --access public
+npm publish release/*.tgz --access public
 ```
+
+Trusted publishing requires npm CLI 11.5.1 or later, Node.js 22.14.0 or later,
+a GitHub-hosted runner, and `id-token: write`. Provenance is generated
+automatically for a public package published from this public repository.
 
 After publication:
 

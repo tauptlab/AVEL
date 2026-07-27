@@ -11,6 +11,18 @@ import { join, resolve } from "node:path";
 
 const repositoryRoot = resolve(import.meta.dirname, "..");
 const temporaryRoot = mkdtempSync(join(tmpdir(), "avel-release-check-"));
+const requirePublishable = process.argv.includes("--require-publishable");
+const manifest = JSON.parse(
+  readFileSync(join(repositoryRoot, "package.json"), "utf8"),
+);
+const licenseDeclared =
+  typeof manifest.license === "string" &&
+  manifest.license !== "UNLICENSED" &&
+  existsSync(join(repositoryRoot, "LICENSE"));
+const publishBlockers = [
+  ...(manifest.private === true ? ["package is private"] : []),
+  ...(licenseDeclared ? [] : ["license is not declared"]),
+];
 
 function run(command, args, cwd) {
   const result = spawnSync(command, args, {
@@ -52,8 +64,8 @@ try {
   const packed = JSON.parse(packOutput);
   assert.ok(Array.isArray(packed) && packed.length === 1);
   const descriptor = packed[0];
-  assert.equal(descriptor.name, "avel-lang");
-  assert.equal(descriptor.version, "0.1.0");
+  assert.equal(descriptor.name, manifest.name);
+  assert.equal(descriptor.version, manifest.version);
 
   const paths = new Set(
     descriptor.files.map((file) => file.path),
@@ -108,14 +120,6 @@ try {
   const help = run(process.execPath, [executable], temporaryRoot);
   assert.match(help, /AVEL 0\.1 reference CLI/u);
 
-  const manifest = JSON.parse(
-    readFileSync(join(repositoryRoot, "package.json"), "utf8"),
-  );
-  const licenseDeclared =
-    typeof manifest.license === "string" &&
-    manifest.license !== "UNLICENSED" &&
-    existsSync(join(repositoryRoot, "LICENSE"));
-
   console.log(
     JSON.stringify(
       {
@@ -125,17 +129,18 @@ try {
         unpacked_bytes: descriptor.unpackedSize,
         consumer_import: "passed",
         cli_smoke: "passed",
-        registry_publishable:
-          manifest.private !== true && licenseDeclared,
-        publish_blockers: [
-          ...(manifest.private === true ? ["package is private"] : []),
-          ...(licenseDeclared ? [] : ["license is not declared"]),
-        ],
+        registry_publishable: publishBlockers.length === 0,
+        publish_blockers: publishBlockers,
       },
       null,
       2,
     ),
   );
+  if (requirePublishable && publishBlockers.length > 0) {
+    throw new Error(
+      `Package is not publishable: ${publishBlockers.join(", ")}.`,
+    );
+  }
 } finally {
   const resolvedTemporaryRoot = resolve(temporaryRoot);
   const resolvedSystemTemp = resolve(tmpdir());

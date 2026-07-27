@@ -1,0 +1,63 @@
+name: Publish
+
+on:
+  release:
+    types:
+      - published
+
+permissions: {}
+
+concurrency:
+  group: publish-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  npm:
+    name: npm and GitHub Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js and npm registry
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Show release toolchain
+        run: |
+          node --version
+          npm --version
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Verify tag, package, lockfile, and changelog versions
+        run: npm run release:tag-check -- "${{ github.event.release.tag_name }}"
+
+      - name: Verify public package and clean consumer install
+        run: npm run release:publish-check
+
+      - name: Build release artifacts
+        run: npm run release:artifact
+
+      - name: Preserve workflow artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: avel-${{ github.event.release.tag_name }}
+          path: release/*
+          if-no-files-found: error
+
+      - name: Publish package through npm trusted publishing
+        run: npm publish release/*.tgz --access public
+
+      - name: Attach package and checksum to GitHub Release
+        run: gh release upload "${{ github.event.release.tag_name }}" release/*.tgz release/*.sha256
+        env:
+          GH_TOKEN: ${{ github.token }}

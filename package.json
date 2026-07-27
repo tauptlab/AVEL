@@ -72,7 +72,10 @@
     "check": "npm test",
     "benchmark:compare": "npm run build && node dist/src/cli.js compare examples/onvif-metadata.xml examples/openlabel-camera.json --stream-id cam:equivalent --width 640 --height 480 --iterations 500",
     "release:check": "npm run test:coverage && node scripts/verify-release.mjs",
-    "release:build": "npm run release:check && node scripts/build-release.mjs",
+    "release:publish-check": "npm run test:coverage && node scripts/verify-release.mjs --require-publishable",
+    "release:tag-check": "node scripts/verify-release-tag.mjs",
+    "release:artifact": "node scripts/build-release.mjs",
+    "release:build": "npm run release:check && npm run release:artifact",
     "prepack": "npm run clean && npm test"
   },
   "engines": {

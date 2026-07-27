@@ -397,6 +397,7 @@ npm test
 npm run test:coverage
 npm run benchmark:compare
 npm run release:check
+npm run release:tag-check -- v0.1.0
 ```
 
 `npm run test:coverage` enforces the release-candidate floor of 80% line,
@@ -407,7 +408,10 @@ project, imports the public API, and executes the installed CLI.
 
 The CI matrix covers Node.js 22 and 24 on Linux and Windows, plus Node.js 26 on
 Linux. CI also audits production dependencies, inspects package contents, runs
-the consumer-install smoke test, and uploads a comparison report.
+the consumer-install smoke test, and uploads a comparison report. Publishing a
+GitHub Release runs a second guarded workflow that verifies version alignment,
+publishes through npm trusted publishing, and attaches the package plus
+checksum to the release.
 
 ## Roadmap
 
