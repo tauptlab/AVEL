@@ -32,6 +32,7 @@ git status --short
 
 `release:check` must report:
 
+- at least 80% line, 70% branch, and 85% function coverage;
 - `consumer_import: "passed"`;
 - `cli_smoke: "passed"`;
 - `registry_publishable: true` for an npm release;

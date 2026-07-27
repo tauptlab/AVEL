@@ -68,9 +68,10 @@
     "build": "tsc -p tsconfig.json",
     "test:compiled": "node --test dist/test/*.test.js",
     "test": "npm run build && npm run test:compiled",
+    "test:coverage": "npm run build && node --experimental-test-coverage --test-coverage-include=\"dist/src/**/*.js\" --test-coverage-lines=80 --test-coverage-branches=70 --test-coverage-functions=85 --test dist/test/*.test.js",
     "check": "npm test",
     "benchmark:compare": "npm run build && node dist/src/cli.js compare examples/onvif-metadata.xml examples/openlabel-camera.json --stream-id cam:equivalent --width 640 --height 480 --iterations 500",
-    "release:check": "npm test && node scripts/verify-release.mjs",
+    "release:check": "npm run test:coverage && node scripts/verify-release.mjs",
     "release:build": "npm run release:check && node scripts/build-release.mjs",
     "prepack": "npm run clean && npm test"
   },

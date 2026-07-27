@@ -16,13 +16,14 @@ git clone https://github.com/tauptlab/AVEL.git
 cd AVEL
 npm ci
 npm test
+npm run test:coverage
 ```
 
 ## Change workflow
 
 1. Create a focused branch.
 2. Add or update tests before changing observable behavior.
-3. Run `npm test`.
+3. Run `npm test` and `npm run test:coverage`.
 4. Run `npm run benchmark:compare` for adapter or runtime changes.
 5. Run `npm run release:check` for packaging or public API changes.
 6. Explain compatibility and benchmark effects in the pull request.

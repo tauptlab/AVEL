@@ -95,6 +95,40 @@ test("OpenLABEL rejects invalid JSON and unsupported schema versions", () => {
   );
 });
 
+test("invalid OpenLABEL adapter options fail before conversion", () => {
+  const result = convertOpenLabel(
+    readFileSync(exampleUrl, "utf8"),
+    {
+      streamId: "07 invalid",
+      sequenceStart: -1,
+      sourceUri: "camera.mp4",
+      width: 0,
+      height: 1.5,
+      frameRate: 0,
+      startTime: "not-a-time",
+      producer: {
+        name: "",
+        version: "0.1.0",
+      },
+    },
+  );
+
+  assert.equal(result.records.length, 0);
+  assert.deepEqual(
+    new Set(result.diagnostics.map((issue) => issue.code)),
+    new Set([
+      "invalid_stream_id",
+      "invalid_sequence_start",
+      "invalid_source_uri",
+      "invalid_width",
+      "invalid_height",
+      "invalid_frame_rate",
+      "invalid_start_time",
+      "invalid_producer",
+    ]),
+  );
+});
+
 test("multiple camera streams require an explicit OpenLABEL stream UID", () => {
   const input = JSON.stringify({
     openlabel: {

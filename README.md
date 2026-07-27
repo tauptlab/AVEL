@@ -394,13 +394,16 @@ Node.js 20 is not supported because it reached end of life in 2026.
 ```bash
 npm ci
 npm test
+npm run test:coverage
 npm run benchmark:compare
 npm run release:check
 ```
 
-`npm run release:check` builds and tests AVEL, creates the npm tarball in a
-temporary directory, installs it into a clean consumer project, imports the
-public API, and executes the installed CLI.
+`npm run test:coverage` enforces the release-candidate floor of 80% line,
+70% branch, and 85% function coverage across the compiled public runtime.
+`npm run release:check` builds and tests AVEL with those thresholds, creates
+the npm tarball in a temporary directory, installs it into a clean consumer
+project, imports the public API, and executes the installed CLI.
 
 The CI matrix covers Node.js 22 and 24 on Linux and Windows, plus Node.js 26 on
 Linux. CI also audits production dependencies, inspects package contents, runs

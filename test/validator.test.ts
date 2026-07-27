@@ -68,3 +68,45 @@ test("timestamps must be UTC", () => {
   assert.equal(result.valid, false);
   assert.ok(result.issues.some((issue) => issue.keyword === "pattern"));
 });
+
+test("JSONL parsing preserves valid records and reports line-scoped failures", () => {
+  const validRecord = {
+    avel: "0.1",
+    kind: "stream",
+    record_id: "rec:stream:jsonl",
+    stream_id: "cam:jsonl",
+    sequence: 0,
+    event_time: "2026-07-27T00:00:00.000Z",
+    producer: { name: "test", version: "1.0.0" },
+    stream: { media_type: "video", clock: "utc" },
+  };
+  const invalidRecord = {
+    ...validRecord,
+    record_id: "rec:stream:invalid",
+    sequence: -1,
+  };
+  const result = parseAvelJsonl(
+    [
+      "",
+      JSON.stringify(validRecord),
+      "{",
+      JSON.stringify(invalidRecord),
+      "   ",
+    ].join("\r\n"),
+  );
+
+  assert.deepEqual(result.records, [validRecord]);
+  assert.ok(
+    result.issues.some(
+      (issue) =>
+        issue.line === 3 &&
+        issue.keyword === "json" &&
+        issue.path === "/",
+    ),
+  );
+  assert.ok(
+    result.issues.some(
+      (issue) => issue.line === 4 && issue.keyword === "minimum",
+    ),
+  );
+});
