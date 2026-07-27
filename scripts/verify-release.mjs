@@ -1,0 +1,150 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const repositoryRoot = resolve(import.meta.dirname, "..");
+const temporaryRoot = mkdtempSync(join(tmpdir(), "avel-release-check-"));
+
+function run(command, args, cwd) {
+  const result = spawnSync(command, args, {
+    cwd,
+    encoding: "utf8",
+    env: process.env,
+  });
+  if (result.status !== 0) {
+    throw new Error(
+      [
+        `${command} ${args.join(" ")} failed with exit ${result.status}.`,
+        result.stdout,
+        result.stderr,
+      ].join("\n"),
+    );
+  }
+  return result.stdout;
+}
+
+function runNpm(args, cwd) {
+  const npmEntry = process.env.npm_execpath;
+  if (npmEntry !== undefined && existsSync(npmEntry)) {
+    return run(process.execPath, [npmEntry, ...args], cwd);
+  }
+  return run("npm", args, cwd);
+}
+
+try {
+  const packOutput = runNpm(
+    [
+      "pack",
+      "--ignore-scripts",
+      "--json",
+      "--pack-destination",
+      temporaryRoot,
+    ],
+    repositoryRoot,
+  );
+  const packed = JSON.parse(packOutput);
+  assert.ok(Array.isArray(packed) && packed.length === 1);
+  const descriptor = packed[0];
+  assert.equal(descriptor.name, "avel-lang");
+  assert.equal(descriptor.version, "0.1.0");
+
+  const paths = new Set(
+    descriptor.files.map((file) => file.path),
+  );
+  for (const required of [
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "benchmarks/baseline-node22-win32-x64.json",
+    "dist/src/index.js",
+    "dist/src/index.d.ts",
+    "dist/src/cli.js",
+    "schema/avel-0.1.schema.json",
+    "schema/avel-0.1.schema.sha256",
+    "docs/spec-v0.1.md",
+    "examples/onvif-metadata.xml",
+    "examples/openlabel-camera.json",
+  ]) {
+    assert.equal(paths.has(required), true, `package is missing ${required}`);
+  }
+
+  const tarball = join(temporaryRoot, descriptor.filename);
+  assert.equal(existsSync(tarball), true);
+  runNpm(["init", "--yes"], temporaryRoot);
+  runNpm(["install", "--ignore-scripts", tarball], temporaryRoot);
+
+  run(
+    process.execPath,
+    [
+      "--input-type=module",
+      "--eval",
+      [
+        'const api = await import("avel-lang");',
+        'if (typeof api.validateRecord !== "function") process.exit(1);',
+        'if (typeof api.convertOnvifMetadata !== "function") process.exit(1);',
+        'if (typeof api.convertOpenLabel !== "function") process.exit(1);',
+        'if (typeof api.compareAdapters !== "function") process.exit(1);',
+      ].join(" "),
+    ],
+    temporaryRoot,
+  );
+
+  const executable = join(
+    temporaryRoot,
+    "node_modules",
+    "avel-lang",
+    "dist",
+    "src",
+    "cli.js",
+  );
+  const help = run(process.execPath, [executable], temporaryRoot);
+  assert.match(help, /AVEL 0\.1 reference CLI/u);
+
+  const manifest = JSON.parse(
+    readFileSync(join(repositoryRoot, "package.json"), "utf8"),
+  );
+  const licenseDeclared =
+    typeof manifest.license === "string" &&
+    manifest.license !== "UNLICENSED" &&
+    existsSync(join(repositoryRoot, "LICENSE"));
+
+  console.log(
+    JSON.stringify(
+      {
+        package: descriptor.filename,
+        files: descriptor.entryCount,
+        packed_bytes: descriptor.size,
+        unpacked_bytes: descriptor.unpackedSize,
+        consumer_import: "passed",
+        cli_smoke: "passed",
+        registry_publishable:
+          manifest.private !== true && licenseDeclared,
+        publish_blockers: [
+          ...(manifest.private === true ? ["package is private"] : []),
+          ...(licenseDeclared ? [] : ["license is not declared"]),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+} finally {
+  const resolvedTemporaryRoot = resolve(temporaryRoot);
+  const resolvedSystemTemp = resolve(tmpdir());
+  if (
+    resolvedTemporaryRoot.startsWith(
+      `${resolvedSystemTemp}${process.platform === "win32" ? "\\" : "/"}`,
+    ) &&
+    resolvedTemporaryRoot.includes("avel-release-check-")
+  ) {
+    rmSync(resolvedTemporaryRoot, { recursive: true, force: true });
+  }
+}

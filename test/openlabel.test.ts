@@ -17,7 +17,7 @@ test("OpenLABEL frames convert into schema-valid AVEL state", () => {
   });
 
   assert.deepEqual(result.diagnostics, []);
-  assert.equal(result.records.length, 8);
+  assert.equal(result.records.length, 6);
   for (const record of result.records) {
     assert.equal(validateRecord(record).valid, true);
   }
@@ -25,8 +25,8 @@ test("OpenLABEL frames convert into schema-valid AVEL state", () => {
   const stream = result.records.find((record) => record.kind === "stream");
   assert.equal(stream?.kind, "stream");
   if (stream?.kind === "stream") {
-    assert.equal(stream.stream.width, 1920);
-    assert.equal(stream.stream.height, 1080);
+    assert.equal(stream.stream.width, 640);
+    assert.equal(stream.stream.height, 480);
   }
 
   const firstObservation = result.records.find(
@@ -36,15 +36,11 @@ test("OpenLABEL frames convert into schema-valid AVEL state", () => {
   );
   assert.equal(firstObservation?.kind, "observe");
   if (firstObservation?.kind === "observe") {
-    assert.deepEqual(firstObservation.geometry?.xywh, [100, 200, 80, 40]);
-    assert.equal(firstObservation.confidence, 0.96);
+    assert.deepEqual(firstObservation.geometry?.xywh, [20, 400, 80, 50]);
+    assert.equal(firstObservation.confidence, 0.93);
     assert.equal(
-      firstObservation.attributes?.["openlabel/color"],
-      "red",
-    );
-    assert.equal(
-      firstObservation.attributes?.["openlabel/occluded"],
-      false,
+      firstObservation.attributes?.["openlabel/class_label"],
+      "Vehicle",
     );
   }
 

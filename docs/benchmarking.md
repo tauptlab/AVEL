@@ -19,6 +19,21 @@ node dist/src/cli.js benchmark openlabel examples/openlabel-camera.json \
   --iterations 100
 ```
 
+Compare the checked-in equivalent scene:
+
+```bash
+node dist/src/cli.js compare \
+  examples/onvif-metadata.xml \
+  examples/openlabel-camera.json \
+  --stream-id cam:equivalent \
+  --width 640 \
+  --height 480 \
+  --iterations 500
+```
+
+The comparison normalizes image-space geometry using stream dimensions and
+checks the canonical current agent view before reporting performance.
+
 The JSON report contains:
 
 - exact UTF-8 byte sizes for source input, AVEL JSONL, and projected state;
@@ -33,10 +48,11 @@ use the Node.js high-resolution performance clock.
 
 ## Interpretation limits
 
-The included ONVIF and OpenLABEL examples exercise different scenes and are
-conformance fixtures, not equivalent datasets. Their size ratios and timing
-results are useful regression baselines but MUST NOT be presented as evidence
-that one source format is more compact or semantically complete than another.
+The included ONVIF and OpenLABEL examples describe the same handcrafted scene.
+They prove the supported subset reaches an equivalent current agent view, but
+they remain tiny conformance fixtures. Their size ratios and timings MUST NOT be
+presented as general evidence that one source format is more compact, faster,
+or semantically complete.
 
 The benchmark does not yet measure:
 

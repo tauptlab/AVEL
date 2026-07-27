@@ -1,0 +1,68 @@
+{
+  "generated_on": "2026-07-27",
+  "command": "avel compare examples/onvif-metadata.xml examples/openlabel-camera.json --stream-id cam:equivalent --width 640 --height 480 --iterations 1000",
+  "environment": {
+    "node": "v22.23.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX"
+  },
+  "semantics": {
+    "equivalent": true,
+    "differences": [],
+    "canonical_state": {
+      "evidence_count": 2,
+      "observation_history_count": 2,
+      "entities": [
+        {
+          "type": "vehicle",
+          "event_time": "2026-07-27T03:03:14.720Z",
+          "geometry": {
+            "coordinate_space": "normalized",
+            "xywh": [
+              0.0625,
+              0.791667,
+              0.125,
+              0.125
+            ]
+          },
+          "confidence": 0.88,
+          "semantic_attributes": {
+            "class_label": "Car",
+            "idle": true
+          }
+        }
+      ],
+      "issues": []
+    }
+  },
+  "performance": {
+    "onvif": {
+      "iterations": 1000,
+      "input_bytes": 1733,
+      "avel_jsonl_bytes": 2892,
+      "projected_state_bytes": 1605,
+      "records": 6,
+      "assertions": 2,
+      "total_mean_ms": 0.563,
+      "total_p95_ms": 1.04,
+      "adapter_errors": 0,
+      "schema_errors": 0,
+      "runtime_errors": 0
+    },
+    "openlabel": {
+      "iterations": 1000,
+      "input_bytes": 2700,
+      "avel_jsonl_bytes": 2848,
+      "projected_state_bytes": 1545,
+      "records": 6,
+      "assertions": 2,
+      "total_mean_ms": 0.228,
+      "total_p95_ms": 0.45,
+      "adapter_errors": 0,
+      "schema_errors": 0,
+      "runtime_errors": 0
+    }
+  },
+  "interpretation": "Handcrafted equivalent-scene microbenchmark; not a production throughput or model-comprehension claim."
+}

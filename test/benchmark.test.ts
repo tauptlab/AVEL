@@ -53,8 +53,8 @@ test("the same benchmark contract accepts OpenLABEL conversion", () => {
     },
   );
 
-  assert.equal(result.semantics.records, 8);
-  assert.equal(result.semantics.assertions, 3);
+  assert.equal(result.semantics.records, 6);
+  assert.equal(result.semantics.assertions, 2);
   assert.equal(result.diagnostics.adapter_errors, 0);
   assert.equal(result.diagnostics.schema_errors, 0);
 });

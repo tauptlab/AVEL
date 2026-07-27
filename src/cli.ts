@@ -14,6 +14,7 @@ import {
   type OpenLabelAdapterOptions,
 } from "./adapters/openlabel.js";
 import { benchmarkAdapter } from "./benchmark.js";
+import { compareAdapters } from "./comparison.js";
 import { parseAvelJsonl } from "./jsonl.js";
 import { AvelRuntime, type RuntimeDiagnostic } from "./runtime.js";
 import type { JsonlIssue } from "./types.js";
@@ -26,6 +27,7 @@ Usage:
   avel import-onvif <metadata.xml> --stream-id <id> [options]
   avel import-openlabel <annotations.json> --stream-id <id> [options]
   avel benchmark <onvif|openlabel> <input> --stream-id <id> [options]
+  avel compare <onvif.xml> <openlabel.json> --stream-id <id> [options]
 
 Commands:
   validate  Validate JSON, schema, identities, ordering, and references.
@@ -35,6 +37,7 @@ Commands:
   import-openlabel
             Convert ASAM OpenLABEL 1.0.0 JSON to AVEL JSONL on stdout.
   benchmark Measure conversion, validation, projection, and representation size.
+  compare   Verify semantic equivalence and compare adapter performance.
 
 ONVIF options:
   --stream-id <id>       Required AVEL stream identifier.
@@ -56,6 +59,10 @@ OpenLABEL options:
 
 Benchmark options:
   --iterations <n>       Measured end-to-end iterations, default 50.
+
+Comparison options:
+  Uses the shared --stream-id, --width, --height, --frame-rate, and
+  --iterations options for both equivalent inputs.
 `;
 
 function printJsonlIssue(issue: JsonlIssue): void {
@@ -434,9 +441,80 @@ async function runBenchmark(
     : 0;
 }
 
+async function runComparison(
+  onvifFile: string,
+  openLabelFile: string,
+  args: string[],
+): Promise<number> {
+  const parsed = splitBenchmarkArgs(args);
+  if (
+    parsed.adapterArgs === undefined ||
+    parsed.iterations === undefined
+  ) {
+    console.error(parsed.error ?? "Invalid comparison options.");
+    return 2;
+  }
+  const onvifOptions = onvifImportOptions(parsed.adapterArgs);
+  const openLabelOptions = openLabelImportOptions(parsed.adapterArgs);
+  if (
+    onvifOptions.options === undefined ||
+    openLabelOptions.options === undefined
+  ) {
+    console.error(
+      onvifOptions.error ??
+        openLabelOptions.error ??
+        "Invalid comparison options.",
+    );
+    return 2;
+  }
+
+  const [onvifInput, openLabelInput] = await Promise.all([
+    readInput(onvifFile),
+    readInput(openLabelFile),
+  ]);
+  if (onvifInput === undefined || openLabelInput === undefined) {
+    return 2;
+  }
+  const selectedOnvifOptions = onvifOptions.options;
+  const selectedOpenLabelOptions = openLabelOptions.options;
+  const result = compareAdapters(
+    {
+      format: "onvif",
+      source: onvifInput,
+      convert: () =>
+        convertOnvifMetadata(onvifInput, selectedOnvifOptions),
+    },
+    {
+      format: "openlabel",
+      source: openLabelInput,
+      convert: () =>
+        convertOpenLabel(openLabelInput, selectedOpenLabelOptions),
+    },
+    {
+      iterations: parsed.iterations,
+    },
+  );
+  console.log(JSON.stringify(result, null, 2));
+
+  const left = result.performance.left.diagnostics;
+  const right = result.performance.right.diagnostics;
+  const errors =
+    left.adapter_errors +
+    left.schema_errors +
+    left.runtime_errors +
+    right.adapter_errors +
+    right.schema_errors +
+    right.runtime_errors;
+  return result.semantics.equivalent && errors === 0 ? 0 : 1;
+}
+
 async function main(): Promise<void> {
   const [command, file, ...args] = process.argv.slice(2);
 
+  if (command === "compare" && file !== undefined && args[0] !== undefined) {
+    process.exitCode = await runComparison(file, args[0], args.slice(1));
+    return;
+  }
   if (command === "benchmark" && file !== undefined && args[0] !== undefined) {
     process.exitCode = await runBenchmark(file, args[0], args.slice(1));
     return;

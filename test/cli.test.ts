@@ -71,7 +71,7 @@ test("import-openlabel writes schema-ready JSONL to stdout", () => {
     .trim()
     .split(/\r?\n/u)
     .map((line) => JSON.parse(line) as unknown);
-  assert.equal(records.length, 8);
+  assert.equal(records.length, 6);
   for (const record of records) {
     assert.equal(validateRecord(record).valid, true);
   }
@@ -103,6 +103,38 @@ test("benchmark reports end-to-end OpenLABEL metrics", () => {
   };
   assert.equal(report.format, "openlabel");
   assert.equal(report.iterations, 2);
-  assert.equal(report.semantics.records, 8);
+  assert.equal(report.semantics.records, 6);
   assert.equal(report.diagnostics.schema_errors, 0);
+});
+
+test("compare verifies equivalent ONVIF and OpenLABEL scenes", () => {
+  const result = spawnSync(
+    process.execPath,
+    [
+      cliPath,
+      "compare",
+      onvifExamplePath,
+      openLabelExamplePath,
+      "--stream-id",
+      "cam:equivalent",
+      "--width",
+      "640",
+      "--height",
+      "480",
+      "--iterations",
+      "2",
+    ],
+    { encoding: "utf8" },
+  );
+
+  assert.equal(result.status, 0);
+  assert.equal(result.stderr, "");
+  const report = JSON.parse(result.stdout) as {
+    semantics: {
+      equivalent: boolean;
+      differences: string[];
+    };
+  };
+  assert.equal(report.semantics.equivalent, true);
+  assert.deepEqual(report.semantics.differences, []);
 });

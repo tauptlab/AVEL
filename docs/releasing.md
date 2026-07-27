@@ -1,0 +1,92 @@
+# Release process
+
+This process prepares a verifiable GitHub and npm release without allowing
+source, package, tag, and artifact versions to drift.
+
+## One-time publication decisions
+
+Before the first public package release:
+
+1. Select a project license.
+2. Add the canonical `LICENSE` file.
+3. Set the matching SPDX `license` value in `package.json`.
+4. Remove `"private": true`.
+5. Confirm ownership of the `avel-lang` name on npm.
+6. Configure npm trusted publishing or an `NPM_TOKEN` with least privilege.
+
+Do not automate npm publication before these decisions are complete.
+
+## Release candidate verification
+
+From a clean checkout:
+
+```bash
+npm ci
+npm run release:check
+npm run benchmark:compare
+npm run release:build
+npm audit --omit=dev
+git diff --check
+git status --short
+```
+
+`release:check` must report:
+
+- `consumer_import: "passed"`;
+- `cli_smoke: "passed"`;
+- `registry_publishable: true` for an npm release;
+- an empty `publish_blockers` array.
+
+Review `npm pack --dry-run --json` and verify that no credentials, source media,
+or unrelated files are included.
+
+`release:build` writes the verified tarball and a SHA-256 checksum into the
+ignored local `release/` directory.
+
+## Version and changelog
+
+1. Choose the SemVer package version.
+2. Update `package.json` and `package-lock.json` together.
+3. Move relevant `CHANGELOG.md` entries from `Unreleased` to the version.
+4. Confirm that the AVEL record format version is unchanged unless an explicit
+   schema-version decision was made.
+5. Run the complete verification sequence again.
+
+## GitHub release
+
+1. Merge the verified release commit to `main`.
+2. Wait for all CI matrix and release-check jobs to pass.
+3. Create an annotated tag matching the package version, for example `v0.1.0`.
+4. Push the tag.
+5. Create a GitHub release from that tag using the changelog entry.
+6. Attach the npm tarball and its SHA-256 digest.
+
+## npm publication
+
+Publish only from the verified tag or GitHub release workflow:
+
+```bash
+npm publish --provenance --access public
+```
+
+After publication:
+
+```bash
+npm view avel-lang version dist.integrity repository license
+npm install avel-lang
+npx avel
+```
+
+Record the package URL and integrity in the GitHub release notes.
+
+## Rollback
+
+npm versions are immutable and cannot be overwritten. If a published version
+is defective:
+
+1. deprecate it with a precise message;
+2. fix the defect on a new branch;
+3. publish a new patch version;
+4. document both versions in the changelog.
+
+Do not delete Git history, rewrite a published tag, or reuse a version number.

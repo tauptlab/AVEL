@@ -1,9 +1,30 @@
 {
   "name": "avel-lang",
   "version": "0.1.0",
-  "description": "Agent-oriented Video Event Language reference implementation",
+  "description": "Evidence-grounded semantic event language and adapters for video AI agents",
+  "keywords": [
+    "ai-agent",
+    "video-analytics",
+    "event-stream",
+    "onvif",
+    "openlabel",
+    "jsonl",
+    "computer-vision"
+  ],
+  "homepage": "https://github.com/tauptlab/AVEL#readme",
+  "bugs": {
+    "url": "https://github.com/tauptlab/AVEL/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tauptlab/AVEL.git"
+  },
+  "author": "TauPt Lab",
   "type": "module",
   "private": true,
+  "sideEffects": false,
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
   "bin": {
     "avel": "./dist/src/cli.js"
   },
@@ -24,23 +45,39 @@
       "types": "./dist/src/benchmark.d.ts",
       "import": "./dist/src/benchmark.js"
     },
-    "./schema": "./schema/avel-0.1.schema.json"
+    "./comparison": {
+      "types": "./dist/src/comparison.d.ts",
+      "import": "./dist/src/comparison.js"
+    },
+    "./schema": "./schema/avel-0.1.schema.json",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist/src",
     "schema",
     "docs",
+    "examples",
+    "benchmarks",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
     "README.md"
   ],
   "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "tsc -p tsconfig.json",
-    "test:compiled": "node --test dist/test/validator.test.js dist/test/runtime.test.js dist/test/onvif.test.js dist/test/openlabel.test.js dist/test/benchmark.test.js dist/test/schema-freeze.test.js dist/test/cli.test.js",
+    "test:compiled": "node --test dist/test/*.test.js",
     "test": "npm run build && npm run test:compiled",
-    "check": "npm test"
+    "check": "npm test",
+    "benchmark:compare": "npm run build && node dist/src/cli.js compare examples/onvif-metadata.xml examples/openlabel-camera.json --stream-id cam:equivalent --width 640 --height 480 --iterations 500",
+    "release:check": "npm test && node scripts/verify-release.mjs",
+    "release:build": "npm run release:check && node scripts/build-release.mjs",
+    "prepack": "npm run clean && npm test"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
+  "packageManager": "npm@11.7.0",
   "dependencies": {
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",

@@ -21,6 +21,18 @@ export {
   type BenchmarkDiagnostic,
 } from "./benchmark.js";
 export {
+  canonicalAgentView,
+  compareAdapters,
+  compareAvelSemantics,
+  type AdapterComparisonInput,
+  type AdapterComparisonOptions,
+  type AdapterComparisonResult,
+  type CanonicalAgentView,
+  type CanonicalEntityState,
+  type CanonicalGeometry,
+  type SemanticComparison,
+} from "./comparison.js";
+export {
   AvelRuntime,
   type AvelSnapshot,
   type DiagnosticSeverity,
