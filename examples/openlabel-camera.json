@@ -1,0 +1,148 @@
+{
+  "openlabel": {
+    "metadata": {
+      "schema_version": "1.0.0",
+      "name": "AVEL OpenLABEL camera example"
+    },
+    "streams": {
+      "front_camera": {
+        "type": "camera",
+        "uri": "file:///archive/front-camera.mp4",
+        "description": "Front camera",
+        "stream_properties": {
+          "intrinsics_pinhole": {
+            "width_px": 1920,
+            "height_px": 1080
+          }
+        }
+      }
+    },
+    "objects": {
+      "0": {
+        "name": "vehicle-0",
+        "type": "Car",
+        "frame_intervals": [
+          {
+            "frame_start": 0,
+            "frame_end": 1
+          }
+        ],
+        "object_data": {
+          "text": [
+            {
+              "name": "color",
+              "val": "red"
+            }
+          ]
+        }
+      },
+      "1": {
+        "name": "pedestrian-1",
+        "type": "Pedestrian",
+        "frame_intervals": [
+          {
+            "frame_start": 1,
+            "frame_end": 1
+          }
+        ]
+      }
+    },
+    "frames": {
+      "0": {
+        "frame_properties": {
+          "timestamp": "2026-07-27T03:03:14.220Z"
+        },
+        "objects": {
+          "0": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "detector_box",
+                  "val": [
+                    140,
+                    220,
+                    80,
+                    40
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "score",
+                        "val": 0.96
+                      }
+                    ],
+                    "boolean": [
+                      {
+                        "name": "occluded",
+                        "val": false
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "frame_properties": {
+          "timestamp": "2026-07-27T03:03:14.720Z"
+        },
+        "objects": {
+          "0": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "detector_box",
+                  "val": [
+                    160,
+                    220,
+                    80,
+                    40
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "score",
+                        "val": 0.94
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "1": {
+            "object_data": {
+              "bbox": [
+                {
+                  "name": "detector_box",
+                  "val": [
+                    640,
+                    300,
+                    40,
+                    120
+                  ],
+                  "attributes": {
+                    "num": [
+                      {
+                        "name": "confidence",
+                        "val": 0.89
+                      }
+                    ]
+                  }
+                }
+              ],
+              "boolean": [
+                {
+                  "name": "moving",
+                  "val": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

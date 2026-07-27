@@ -18,6 +18,8 @@ It is not a video codec, a Video-LLM, or a replacement for ONVIF/OpenLABEL.
 - First-class time, producer provenance, confidence, and evidence references.
 - Append-only confirmation, retraction, and supersession.
 - A strict JSON Schema, a TypeScript validator, a state runtime, and a CLI.
+- Source adapters for ONVIF Scene Description and ASAM OpenLABEL 1.0.0.
+- A common adapter representation and latency benchmark.
 
 ## Quick start
 
@@ -55,11 +57,26 @@ node dist/src/cli.js import-onvif examples/onvif-metadata.xml \
   --source-uri rtsp://camera.example/onvif
 ```
 
+Convert ASAM OpenLABEL camera annotations:
+
+```bash
+node dist/src/cli.js import-openlabel examples/openlabel-camera.json \
+  --stream-id cam:openlabel
+```
+
+Measure conversion, validation, projection, and representation size:
+
+```bash
+node dist/src/cli.js benchmark openlabel examples/openlabel-camera.json \
+  --stream-id cam:benchmark \
+  --iterations 100
+```
+
 ## Project layout
 
 - `schema/`: normative JSON Schema.
 - `docs/`: language semantics and architecture decisions.
-- `src/adapters/`: source-format adapters, beginning with ONVIF metadata.
+- `src/adapters/`: ONVIF and OpenLABEL source-format adapters.
 - `src/`: validator, JSONL parser, runtime, and CLI.
 - `examples/`: valid AVEL streams.
 - `test/`: conformance and runtime tests.

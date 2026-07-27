@@ -16,6 +16,14 @@
       "types": "./dist/src/adapters/onvif.d.ts",
       "import": "./dist/src/adapters/onvif.js"
     },
+    "./adapters/openlabel": {
+      "types": "./dist/src/adapters/openlabel.d.ts",
+      "import": "./dist/src/adapters/openlabel.js"
+    },
+    "./benchmark": {
+      "types": "./dist/src/benchmark.d.ts",
+      "import": "./dist/src/benchmark.js"
+    },
     "./schema": "./schema/avel-0.1.schema.json"
   },
   "files": [
@@ -26,7 +34,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test:compiled": "node --test dist/test/validator.test.js dist/test/runtime.test.js dist/test/onvif.test.js dist/test/schema-freeze.test.js dist/test/cli.test.js",
+    "test:compiled": "node --test dist/test/validator.test.js dist/test/runtime.test.js dist/test/onvif.test.js dist/test/openlabel.test.js dist/test/benchmark.test.js dist/test/schema-freeze.test.js dist/test/cli.test.js",
     "test": "npm run build && npm run test:compiled",
     "check": "npm test"
   },

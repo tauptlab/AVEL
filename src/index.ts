@@ -5,7 +5,21 @@ export {
   type OnvifAdapterOptions,
   type OnvifConversionResult,
 } from "./adapters/onvif.js";
+export {
+  OpenLabelAvelAdapter,
+  convertOpenLabel,
+  type OpenLabelAdapterDiagnostic,
+  type OpenLabelAdapterOptions,
+  type OpenLabelConversionResult,
+} from "./adapters/openlabel.js";
 export { parseAvelJsonl } from "./jsonl.js";
+export {
+  benchmarkAdapter,
+  type AdapterBenchmarkOptions,
+  type AdapterBenchmarkResult,
+  type BenchmarkConversion,
+  type BenchmarkDiagnostic,
+} from "./benchmark.js";
 export {
   AvelRuntime,
   type AvelSnapshot,

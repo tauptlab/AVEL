@@ -1,7 +1,11 @@
-import { createHash } from "node:crypto";
-
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 
+import {
+  avelIdentifierPattern,
+  compactIdentifierPart,
+  isAbsoluteUri,
+  isValidProducer,
+} from "./shared.js";
 import type {
   Attributes,
   AvelRecord,
@@ -73,9 +77,6 @@ const parser = new XMLParser({
   processEntities: false,
   maxNestedTags: 128,
 });
-
-const avelIdentifierPattern = /^[A-Za-z][A-Za-z0-9._:-]{0,127}$/u;
-const identifierSegmentPattern = /^[A-Za-z0-9._:-]+$/u;
 
 function isXmlObject(value: unknown): value is XmlObject {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -155,20 +156,7 @@ function normalizeUtcDateTime(value: unknown): string | undefined {
 }
 
 function safeIdentifierPart(value: string): string {
-  if (value.length <= 36 && identifierSegmentPattern.test(value)) {
-    return value;
-  }
-
-  const readablePrefix =
-    value
-      .replace(/[^A-Za-z0-9._:-]/gu, "_")
-      .replace(/^_+|_+$/gu, "")
-      .slice(0, 18) || "value";
-  const digest = createHash("sha256")
-    .update(value)
-    .digest("hex")
-    .slice(0, 16);
-  return `${readablePrefix}-${digest}`;
+  return compactIdentifierPart(value);
 }
 
 function timeIdentifier(value: string): string {
@@ -346,7 +334,7 @@ function logicalEvidenceUri(
 }
 
 function isUri(value: string): boolean {
-  return URL.canParse(value);
+  return isAbsoluteUri(value);
 }
 
 function outsideNormalizedFrame(geometry: Bbox2d): boolean {
@@ -668,18 +656,7 @@ export class OnvifAvelAdapter {
         message: "frameRate must be greater than zero.",
       });
     }
-    if (
-      typeof this.producer.name !== "string" ||
-      this.producer.name.length < 1 ||
-      this.producer.name.length > 128 ||
-      typeof this.producer.version !== "string" ||
-      this.producer.version.length < 1 ||
-      this.producer.version.length > 64 ||
-      (this.producer.instance !== undefined &&
-        (typeof this.producer.instance !== "string" ||
-          this.producer.instance.length < 1 ||
-          this.producer.instance.length > 128))
-    ) {
+    if (!isValidProducer(this.producer)) {
       diagnostics.push({
         severity: "error",
         code: "invalid_producer",
