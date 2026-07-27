@@ -9,7 +9,8 @@ Requirements:
 
 - Node.js 22 or 24 LTS;
 - npm 11 or later;
-- Git.
+- Git; and
+- FFmpeg plus ffprobe when regenerating the pixel-grounded media experiment.
 
 ```bash
 git clone https://github.com/tauptlab/AVEL.git
@@ -26,8 +27,10 @@ npm run test:coverage
 3. Run `npm test` and `npm run test:coverage`.
 4. Run `npm run benchmark:compare` for adapter or runtime changes.
 5. Run `npm run evaluation:run` for adapter fidelity changes.
-6. Run `npm run release:check` for packaging or public API changes.
-7. Explain compatibility, evaluation, and benchmark effects in the pull
+6. Run `npm run evaluation:media` for media-grounding or tracking-evaluator
+   changes.
+7. Run `npm run release:check` for packaging or public API changes.
+8. Explain compatibility, evaluation, and benchmark effects in the pull
    request.
 
 ## Schema compatibility
@@ -59,6 +62,10 @@ and packed-package installation.
 Performance numbers are regression evidence, not universal claims. Use the
 equivalent ONVIF/OpenLABEL fixtures and record the Node.js version, operating
 system, architecture, iteration count, and diagnostics with any result.
+
+The FFmpeg experiment may be run with `AVEL_FFMPEG_DIR` pointing to a
+directory containing `ffmpeg` and `ffprobe`. Review semantic metrics and hashes
+separately from machine-sensitive latency before replacing its baseline.
 
 ## Reporting issues
 

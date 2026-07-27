@@ -66,6 +66,7 @@ export interface EvaluationCorpusReport {
     scenarios: number;
     passed_scenarios: number;
     gold_observations: number;
+    actual_observations: number;
     matched_observations: number;
     observation_precision: number;
     observation_recall: number;
@@ -76,6 +77,17 @@ export interface EvaluationCorpusReport {
     attribute_f1: number | null;
     evidence_grounding_rate: number | null;
     identity_consistency: number | null;
+    gold_tracks: number;
+    track_coverage_mean: number | null;
+    mostly_tracked_rate: number | null;
+    mostly_lost_rate: number | null;
+    identity_precision: number | null;
+    identity_recall: number | null;
+    identity_f1: number | null;
+    id_switches: number;
+    fragmentations: number;
+    id_switches_per_100_observations: number | null;
+    fragmentations_per_track: number | null;
     schema_valid_rate: number;
     total_errors: number;
     deterministic_scenarios: number;
@@ -279,6 +291,38 @@ export async function evaluateCorpus(
     actualObservations,
   );
   const observationRecall = ratio(matchedObservations, goldObservations);
+  const goldTracks = reports.reduce(
+    (sum, report) => sum + report.counts.gold_tracks,
+    0,
+  );
+  const identityTruePositives = reports.reduce(
+    (sum, report) => sum + report.counts.identity_true_positives,
+    0,
+  );
+  const identityFalsePositives = reports.reduce(
+    (sum, report) => sum + report.counts.identity_false_positives,
+    0,
+  );
+  const identityFalseNegatives = reports.reduce(
+    (sum, report) => sum + report.counts.identity_false_negatives,
+    0,
+  );
+  const identityPrecision = nullableRatio(
+    identityTruePositives,
+    identityTruePositives + identityFalsePositives,
+  );
+  const identityRecall = nullableRatio(
+    identityTruePositives,
+    identityTruePositives + identityFalseNegatives,
+  );
+  const idSwitches = reports.reduce(
+    (sum, report) => sum + report.counts.id_switches,
+    0,
+  );
+  const fragmentations = reports.reduce(
+    (sum, report) => sum + report.counts.fragmentations,
+    0,
+  );
 
   return {
     avel_eval: AVEL_EVAL_VERSION,
@@ -296,6 +340,7 @@ export async function evaluateCorpus(
       scenarios: reports.length,
       passed_scenarios: reports.filter((report) => report.passed).length,
       gold_observations: goldObservations,
+      actual_observations: actualObservations,
       matched_observations: matchedObservations,
       observation_precision: observationPrecision,
       observation_recall: observationRecall,
@@ -340,6 +385,40 @@ export async function evaluateCorpus(
           0,
         ),
       ),
+      gold_tracks: goldTracks,
+      track_coverage_mean: weightedMetric(
+        reports,
+        "track_coverage_mean",
+        (report) => report.counts.gold_tracks,
+      ),
+      mostly_tracked_rate: nullableRatio(
+        reports.reduce(
+          (sum, report) => sum + report.counts.mostly_tracked_tracks,
+          0,
+        ),
+        goldTracks,
+      ),
+      mostly_lost_rate: nullableRatio(
+        reports.reduce(
+          (sum, report) => sum + report.counts.mostly_lost_tracks,
+          0,
+        ),
+        goldTracks,
+      ),
+      identity_precision: identityPrecision,
+      identity_recall: identityRecall,
+      identity_f1:
+        identityPrecision === null || identityRecall === null
+          ? null
+          : f1(identityPrecision, identityRecall),
+      id_switches: idSwitches,
+      fragmentations,
+      id_switches_per_100_observations:
+        goldObservations === 0
+          ? null
+          : rounded((idSwitches * 100) / goldObservations),
+      fragmentations_per_track:
+        goldTracks === 0 ? null : rounded(fragmentations / goldTracks),
       schema_valid_rate: ratio(
         reports.reduce(
           (sum, report) => sum + report.counts.schema_valid_records,

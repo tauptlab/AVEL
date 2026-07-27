@@ -32,6 +32,7 @@ test("checked-in AVEL-Eval baseline matches deterministic fidelity outputs", asy
     assert.equal(scenario.scenario_id, expected.scenario_id);
     assert.equal(scenario.format, expected.format);
     assert.equal(scenario.passed, expected.passed);
+    assert.deepEqual(scenario.matching, expected.matching);
     assert.deepEqual(scenario.counts, expected.counts);
     assert.deepEqual(scenario.metrics, expected.metrics);
     assert.deepEqual(scenario.diagnostics, expected.diagnostics);

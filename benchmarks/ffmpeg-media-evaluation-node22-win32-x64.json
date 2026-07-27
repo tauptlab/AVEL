@@ -1,0 +1,131 @@
+{
+  "experiment": "avel-ffmpeg-media-evaluation",
+  "version": "0.1",
+  "evidence_level": "E1",
+  "evidence_variant": "pixel-grounded-synthetic-media",
+  "environment": {
+    "node": "v22.23.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "ffmpeg": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "media": {
+    "fixture": "ffmpeg-crossing-markers-h264.mp4",
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "width": 320,
+    "height": 180,
+    "frame_rate": "10/1",
+    "duration_seconds": 4,
+    "frames": 40,
+    "objects_per_frame": 2,
+    "encoded_bytes": 4652,
+    "decoded_rgb_bytes": 6912000
+  },
+  "pixel_ground_truth": {
+    "method": "FFmpeg RGB24 decode plus deterministic red/blue thresholds",
+    "expected_observations": 80,
+    "detected_observations": 80,
+    "detection_rate": 1,
+    "minimum_detected_width": 32,
+    "maximum_detected_width": 32,
+    "minimum_detected_height": 32,
+    "maximum_detected_height": 32,
+    "thresholds": {
+      "red": "r > 140 and r > 1.5*g and r > 1.5*b",
+      "blue": "b > 100 and b > 1.3*r and b > 1.2*g"
+    },
+    "pixel_to_metadata_bbox_iou": {
+      "minimum": 0.831843,
+      "mean": 0.909051,
+      "maximum": 0.939394,
+      "fixed_pass_threshold": 0.8,
+      "pass_rate": 1
+    },
+    "maximum_bbox_component_alignment_error_pixels": 2
+  },
+  "avel": {
+    "evaluation_passed": true,
+    "records": 123,
+    "observations": 80,
+    "matched_observations": 80,
+    "metrics": {
+      "observation_precision": 1,
+      "observation_recall": 1,
+      "observation_f1": 1,
+      "type_accuracy": 1,
+      "bbox_mean_iou": 0.909051,
+      "bbox_iou_pass_rate": 1,
+      "temporal_mae_ms": 0,
+      "temporal_within_tolerance_rate": 1,
+      "confidence_mae": 0,
+      "attribute_precision": 1,
+      "attribute_recall": 1,
+      "attribute_f1": 1,
+      "evidence_grounding_rate": 1,
+      "identity_consistency": 1,
+      "track_coverage_mean": 1,
+      "mostly_tracked_rate": 1,
+      "mostly_lost_rate": 0,
+      "identity_precision": 1,
+      "identity_recall": 1,
+      "identity_f1": 1,
+      "id_switches_per_100_observations": 0,
+      "fragmentations_per_track": 0,
+      "schema_valid_rate": 1
+    },
+    "tracking_counts": {
+      "gold_tracks": 2,
+      "id_switches": 0,
+      "fragmentations": 0
+    },
+    "diagnostics": {
+      "adapter_errors": 0,
+      "adapter_warnings": 0,
+      "schema_errors": 0,
+      "runtime_errors": 0,
+      "runtime_warnings": 0,
+      "total_errors": 0
+    },
+    "deterministic": true,
+    "sizes": {
+      "source_bytes": 67741,
+      "avel_jsonl_bytes": 69484,
+      "projected_state_bytes": 16871,
+      "bytes_per_gold_observation": 868.55
+    }
+  },
+  "measured_effect": {
+    "avel_jsonl_to_encoded_video_ratio": 14.936371,
+    "avel_jsonl_change_vs_source_metadata_percent": 2.573,
+    "projected_state_reduction_vs_source_metadata_percent": 75.095,
+    "avel_jsonl_reduction_vs_decoded_rgb_percent": 98.995,
+    "projected_state_reduction_vs_decoded_rgb_percent": 99.756,
+    "three_png_keyframes_reduction_vs_decoded_rgb_percent": 99.963,
+    "metadata_bytes": 67741,
+    "selected_keyframes": 3,
+    "selected_keyframe_bytes": 2582
+  },
+  "latency_ms": {
+    "video_generation": 172.446,
+    "ffprobe": 105.047,
+    "full_rgb_decode_and_pixel_detection": 141.63,
+    "avel_evaluation_harness_total": 256.162,
+    "avel_end_to_end_mean_per_iteration": 9.544,
+    "avel_end_to_end_p95_per_iteration": 12.912,
+    "three_keyframe_retrieval": 108.779
+  },
+  "reproducibility": {
+    "video_sha256": "35034d60a62a0d803202b31d0fdea6e0615c71b22fdf8c654cf9bbe1c2757a36",
+    "metadata_sha256": "486f038875bc3e8af01e847111a84dd511eda2adcf21e8254d0427be575c4fd3",
+    "decoded_rgb_sha256": "f658feefe3453e4012909f1bd7a0980430dbd7c4468bbcfdbec3b0d374c81d9c",
+    "ffmpeg_filter_graph": "[0:v][1:v]overlay=x='20+55*t':y=45:shortest=1[tmp];[tmp][2:v]overlay=x='268-55*t':y=103:shortest=1,format=yuv420p[v]"
+  },
+  "interpretation_limits": [
+    "The media is actually encoded and decoded, but the scene and color detector are synthetic.",
+    "Pixel-grounded fidelity does not measure natural-scene detector accuracy or agent question answering.",
+    "The encoded MP4 is smaller than AVEL JSONL for this tiny synthetic clip; AVEL is an agent context layer, not a video compression codec.",
+    "Latency is machine-specific and is not used as a cross-platform regression gate."
+  ]
+}

@@ -48,6 +48,9 @@ AVEL-Eval separates conversion fidelity from upstream model quality.
 | Attribute fidelity | micro precision, recall, F1 | Expected canonical attribute names and values survive namespacing |
 | Evidence grounding | grounding rate | Required evidence list is non-empty and every reference is declared |
 | Track continuity | identity consistency | All observations for a multi-frame gold track map to one AVEL subject |
+| Track coverage | mean coverage, mostly tracked/lost | Fraction of each gold track that remains matched; `>= 80%` is mostly tracked and `< 20%` is mostly lost |
+| Identity assignment | identity precision, recall, F1 | Best global gold-track-to-AVEL-subject mapping over matched observations |
+| Tracking errors | ID switches and fragmentations | Subject changes within a gold track and reappearance after an unmatched gap |
 | Contract validity | schema-valid rate and diagnostics | Emitted records satisfy AVEL 0.1 and project without runtime errors |
 | Repeatability | deterministic output | Records and adapter diagnostics are byte-equivalent over repeated conversions |
 | Cost | bytes and end-to-end latency | Source, JSONL, projected-state size and convert/evaluate latency |
@@ -75,13 +78,16 @@ For each gold/emitted observation pair:
    `matching_time_tolerance_ms`;
 2. when gold geometry exists, both boxes are normalized and IoU must be at
    least `matching_iou_min`;
-3. candidate pairs are sorted by IoU, then temporal error, with stable index
-   tie-breaking; and
-4. candidates are greedily accepted into a deterministic one-to-one matching.
+3. each feasible edge receives a weight from spatial overlap and temporal
+   proximity; and
+4. an `O(n^3)` Hungarian assignment finds a deterministic one-to-one matching
+   that maximizes cardinality first and total edge quality second.
 
-The current matcher is intentionally simple and inspectable. Dense,
-long-running real scenes may require globally optimal assignment and explicit
-occlusion policy in a later evaluator version.
+The cardinality-first rule prevents a locally attractive pair from consuming
+an observation needed to produce the maximum number of valid matches. Source
+track IDs and semantic types remain excluded from candidate construction.
+Dense, long-running real scenes still require an explicit occlusion and
+re-identification policy.
 
 Image-space AVEL boxes are normalized using the width and height in the AVEL
 stream declaration. If dimensions are unavailable, a geometry-bearing gold
@@ -135,11 +141,96 @@ The Node.js 22 Windows baseline records:
 - timestamp MAE and confidence MAE `0`;
 - attribute F1, evidence grounding, identity consistency, and schema-valid
   rate `1.0`; and
+- track coverage and identity F1 `1.0`, with 0 ID switches and 0
+  fragmentations; and
 - 0 adapter, schema, or runtime errors.
 
 See `benchmarks/evaluation-baseline-node22-win32-x64.json` for the full report.
 Latency values are environment-sensitive. Semantic counts, fidelity metrics,
 sizes, diagnostics, thresholds, and gate results are regression-tested.
+
+## FFmpeg pixel-grounded media experiment
+
+The repository also contains an E1 synthetic experiment that crosses a real
+codec boundary. It is labeled `pixel-grounded-synthetic-media` to distinguish
+it from JSON-only adapter fixtures:
+
+1. FFmpeg creates a 320x180, 10 fps, 4-second H.264/yuv420p MP4 containing two
+   moving 32x32 colored markers.
+2. ffprobe supplies the timestamps of the 40 encoded frames.
+3. FFmpeg decodes the complete MP4 to RGB24.
+4. A deterministic red/blue pixel detector derives observed boxes from those
+   decoded pixels, independently of the OpenLABEL boxes.
+5. Intended trajectories become OpenLABEL, which is converted to AVEL and
+   scored against the pixel-derived observations.
+6. FFmpeg separately retrieves frames 0, 20, and 39 as PNG evidence.
+
+Run it with the tested Windows FFmpeg 8.1 directory:
+
+```powershell
+$env:AVEL_FFMPEG_DIR = 'C:\Users\nbware\Documents\ffmpeg-8.1\bin'
+npm run evaluation:media
+```
+
+The checked report was produced with FFmpeg
+`8.1-full_build-www.gyan.dev`, Node.js `22.23.1`, and 20 AVEL evaluation
+iterations:
+
+| Measurement | Result |
+| --- | ---: |
+| Pixel detections | 80 / 80 |
+| Detected box size | 32x32 px on all frames |
+| Pixel-to-metadata bbox IoU | min 0.831843; mean 0.909051 |
+| Maximum bbox component error | 2 px |
+| AVEL matched observations | 80 / 80 |
+| Observation F1 / identity F1 | 1.0 / 1.0 |
+| Track coverage | 1.0 |
+| ID switches / fragmentations | 0 / 0 |
+| Schema/runtime errors | 0 |
+
+The size results establish different facts and must not be collapsed into one
+"compression" claim:
+
+| Representation | Bytes | Comparison |
+| --- | ---: | --- |
+| Encoded H.264 MP4 | 4,652 | Smallest complete-media representation |
+| OpenLABEL metadata | 67,741 | Source semantic representation |
+| AVEL JSONL | 69,484 | 2.573% larger than the source metadata |
+| AVEL projected state | 16,871 | 75.095% smaller than the source metadata |
+| Decoded RGB24 frames | 6,912,000 | Full uncompressed pixel volume |
+| Three selected PNG frames | 2,582 | On-demand evidence subset only |
+
+AVEL JSONL is 14.936x larger than the encoded MP4, while AVEL projected state
+is 99.756% smaller than decoded RGB24. This shows that the tested semantic
+projection preserves the declared observations across actual encode/decode
+loss while exposing a much smaller current state than full decoded pixels. It
+does **not** show that AVEL is a better media codec, reduces model tokens, or
+improves an agent's answers.
+
+The immutable inputs and full machine-readable result are
+`evaluation/media/ffmpeg-crossing-markers-h264.mp4`,
+`evaluation/media/ffmpeg-crossing-markers.openlabel.json`, and
+`benchmarks/ffmpeg-media-evaluation-node22-win32-x64.json`. SHA-256 hashes
+protect the checked-in media and metadata; timing remains informational.
+
+## Tracking diagnostics
+
+The additional tracking metrics use these AVEL-Eval definitions:
+
+- **coverage**: matched observations divided by gold observations for each
+  track;
+- **mostly tracked / mostly lost**: coverage `>= 80%` / `< 20%`;
+- **ID switch**: the AVEL subject differs between consecutive matched states
+  of one gold track;
+- **fragmentation**: a matched track resumes after one or more unmatched gold
+  observations; and
+- **identity F1**: identity true positives come from the maximum-overlap global
+  assignment between gold track IDs and emitted AVEL subjects; all emitted and
+  gold observations supply identity false positives and false negatives.
+
+These are experimental diagnostics. In 0.1, `identity_consistency` remains the
+tracking pass/fail gate; the new diagnostics do not silently change corpus
+threshold semantics.
 
 ## Evidence Levels
 
@@ -166,7 +257,13 @@ The temporal roadmap follows the use of temporal IoU across thresholds in
 Identity is kept separate from detection and localization for the same
 diagnostic reason that
 [HOTA](https://pmc.ncbi.nlm.nih.gov/articles/PMC7881978/) decomposes tracking
-quality.
+quality. The coverage, mostly-tracked/lost, identity, switch, and fragmentation
+diagnostics are informed by
+[TrackEval](https://github.com/JonathonLuiten/TrackEval), the
+[MOTChallenge benchmark](https://link.springer.com/article/10.1007/s11263-020-01393-0),
+and the [IDF1 paper](https://arxiv.org/abs/1609.01775). They are AVEL-specific
+implementations, not official HOTA, CLEAR, or IDF1 scores and are not directly
+comparable with tracker leaderboard results.
 
 The input fixtures target the
 [ONVIF Analytics Scene Description](https://www.onvif.org/specs/2206/Analytics.html)
@@ -177,7 +274,7 @@ adapter profiles. AVEL-Eval does not redefine those standards.
 
 E1 does not measure:
 
-- detector precision or recall on unseen pixels;
+- detector precision or recall on natural or unseen pixels;
 - question-answer accuracy or temporal reasoning by an AI agent;
 - tokenizer-specific prompt cost;
 - evidence retrieval or correction-propagation latency;

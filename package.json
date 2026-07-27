@@ -86,6 +86,7 @@
     "benchmark:compare": "npm run build && node dist/src/cli.js compare examples/onvif-metadata.xml examples/openlabel-camera.json --stream-id cam:equivalent --width 640 --height 480 --iterations 500",
     "evaluation:run": "npm run build && node dist/src/cli.js evaluate evaluation/corpus-v0.1.json --iterations 20",
     "evaluation:baseline": "npm run build && node scripts/write-evaluation-baseline.mjs --iterations 100",
+    "evaluation:media": "npm run build && node scripts/run-ffmpeg-media-evaluation.mjs --iterations 20",
     "release:check": "npm run test:coverage && node scripts/verify-release.mjs",
     "release:publish-check": "npm run test:coverage && node scripts/verify-release.mjs --require-publishable",
     "release:tag-check": "node scripts/verify-release-tag.mjs",

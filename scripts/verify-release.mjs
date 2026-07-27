@@ -79,6 +79,7 @@ try {
     "SECURITY.md",
     "benchmarks/baseline-node22-win32-x64.json",
     "benchmarks/evaluation-baseline-node22-win32-x64.json",
+    "benchmarks/ffmpeg-media-evaluation-node22-win32-x64.json",
     "dist/src/index.js",
     "dist/src/index.d.ts",
     "dist/src/cli.js",
@@ -93,6 +94,8 @@ try {
     "evaluation/corpus-v0.1.json",
     "evaluation/fixtures/crossing-persons.onvif.xml",
     "evaluation/fixtures/crossing-persons.openlabel.json",
+    "evaluation/media/ffmpeg-crossing-markers-h264.mp4",
+    "evaluation/media/ffmpeg-crossing-markers.openlabel.json",
     "examples/onvif-metadata.xml",
     "examples/openlabel-camera.json",
   ];

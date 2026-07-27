@@ -16,6 +16,7 @@ import {
   bboxIoU,
   evaluateAdapterScenario,
   evaluateCorpus,
+  maximumWeightAssignment,
   type EvaluationGoldObservation,
 } from "../src/evaluation-runner.js";
 
@@ -85,6 +86,19 @@ test("bbox IoU has stable boundary behavior", () => {
   assert.equal(
     bboxIoU([0, 0, 1, 1], [0.5, 0, 1, 1]),
     0.333333,
+  );
+});
+
+test("maximum-weight assignment resolves a greedy matching trap", () => {
+  assert.deepEqual(
+    maximumWeightAssignment([
+      [0.888, 0.75],
+      [0.187, null],
+    ]),
+    [
+      [0, 1],
+      [1, 0],
+    ],
   );
 });
 
@@ -213,7 +227,48 @@ test("identity consistency detects a track swap at a crossing", () => {
 
   assert.equal(report.metrics.observation_f1, 1);
   assert.equal(report.metrics.identity_consistency, 0.5);
+  assert.equal(report.metrics.identity_f1, 0.833333);
+  assert.equal(report.metrics.track_coverage_mean, 1);
+  assert.equal(report.counts.id_switches, 1);
+  assert.equal(report.counts.fragmentations, 0);
   assert.equal(report.gates.identity_consistency?.passed, false);
+});
+
+test("tracking metrics distinguish a fragmented trajectory from an ID switch", () => {
+  const report = evaluateAdapterScenario(
+    crossingSource,
+    () => {
+      const conversion = structuredClone(
+        convertOnvifMetadata(crossingSource, {
+          streamId: "eval:fragmented",
+          width: 1000,
+          height: 500,
+        }),
+      );
+      conversion.records = conversion.records.filter(
+        (record) =>
+          !(
+            record.kind === "observe" &&
+            record.event_time === "2026-07-27T04:00:00.040Z" &&
+            record.attributes?.["onvif/object_id"] === "p1"
+          ),
+      );
+      return conversion;
+    },
+    {
+      scenario_id: "crossing-fragmented",
+      format: "onvif",
+      gold_observations: crossingGold,
+    },
+    { iterations: 1, warmupIterations: 0 },
+  );
+
+  assert.equal(report.metrics.observation_recall, 0.833333);
+  assert.equal(report.metrics.track_coverage_mean, 0.833333);
+  assert.equal(report.metrics.mostly_tracked_rate, 0.5);
+  assert.equal(report.metrics.identity_f1, 0.909091);
+  assert.equal(report.counts.id_switches, 0);
+  assert.equal(report.counts.fragmentations, 1);
 });
 
 test("repeated output drift fails the determinism gate", () => {

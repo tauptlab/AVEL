@@ -37,6 +37,7 @@ export {
   DEFAULT_EVALUATION_THRESHOLDS,
   bboxIoU,
   evaluateAdapterScenario,
+  maximumWeightAssignment,
   type EvaluationConversion,
   type EvaluationCounts,
   type EvaluationGate,

@@ -68,3 +68,10 @@ answers. AVEL-Eval now adds synthetic E1 fidelity gates for observations,
 geometry, time, confidence, attributes, evidence, and identity; see
 [`evaluation.md`](evaluation.md). The adapter benchmark remains the narrower
 representation and execution-cost harness.
+
+The FFmpeg media experiment in that document measures a separate path:
+encoded H.264 generation, frame timestamp probing, complete RGB24 decode,
+pixel-derived box detection, metadata conversion, AVEL evaluation, and
+selective PNG retrieval. Its exact representation sizes are comparable within
+the fixed fixture. Its wall-clock timings are machine-specific, and its
+synthetic markers do not substitute for a natural-video detection benchmark.

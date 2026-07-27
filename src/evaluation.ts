@@ -84,6 +84,15 @@ export interface EvaluationCounts {
   evidence_grounded: number;
   identity_tracks: number;
   consistent_identity_tracks: number;
+  gold_tracks: number;
+  mostly_tracked_tracks: number;
+  partially_tracked_tracks: number;
+  mostly_lost_tracks: number;
+  identity_true_positives: number;
+  identity_false_positives: number;
+  identity_false_negatives: number;
+  id_switches: number;
+  fragmentations: number;
   records: number;
   schema_valid_records: number;
 }
@@ -103,6 +112,14 @@ export interface EvaluationMetrics {
   attribute_f1: number | null;
   evidence_grounding_rate: number | null;
   identity_consistency: number | null;
+  track_coverage_mean: number | null;
+  mostly_tracked_rate: number | null;
+  mostly_lost_rate: number | null;
+  identity_precision: number | null;
+  identity_recall: number | null;
+  identity_f1: number | null;
+  id_switches_per_100_observations: number | null;
+  fragmentations_per_track: number | null;
   schema_valid_rate: number;
 }
 
@@ -111,6 +128,10 @@ export interface EvaluationScenarioReport {
   format: string;
   passed: boolean;
   iterations: number;
+  matching: {
+    algorithm: "maximum_cardinality_maximum_weight_bipartite";
+    cardinality_first: true;
+  };
   counts: EvaluationCounts;
   metrics: EvaluationMetrics;
   diagnostics: {
@@ -314,12 +335,130 @@ function actualObservations(records: AvelRecord[]): ActualObservation[] {
     });
 }
 
+/**
+ * Returns a deterministic maximum-weight one-to-one assignment.
+ *
+ * Rows may remain unmatched through private dummy columns. `null` and missing
+ * cells are forbidden edges, while any finite numeric value is assignable.
+ * The implementation is the O(n^3) primal-dual Hungarian algorithm and does
+ * not require a native or third-party numerical dependency.
+ */
+export function maximumWeightAssignment(
+  weights: ReadonlyArray<ReadonlyArray<number | null>>,
+): Array<[row: number, column: number]> {
+  const rowCount = weights.length;
+  const realColumnCount = weights.reduce(
+    (maximum, row) => Math.max(maximum, row.length),
+    0,
+  );
+  if (rowCount === 0 || realColumnCount === 0) {
+    return [];
+  }
+
+  // A private dummy column per row makes "unmatched" always feasible.
+  const columnCount = realColumnCount + rowCount;
+  const finiteWeights = weights.flatMap((row) =>
+    row.filter((value): value is number =>
+      value !== null && Number.isFinite(value),
+    ),
+  );
+  const maximumWeight = Math.max(0, ...finiteWeights);
+  const invalidCost = maximumWeight + 1;
+  const potentialsByRow = new Array<number>(rowCount + 1).fill(0);
+  const potentialsByColumn = new Array<number>(columnCount + 1).fill(0);
+  const matchedRowByColumn = new Array<number>(columnCount + 1).fill(0);
+  const previousColumn = new Array<number>(columnCount + 1).fill(0);
+
+  const cost = (row: number, column: number): number => {
+    if (column >= realColumnCount) {
+      return maximumWeight;
+    }
+    const value = weights[row]?.[column];
+    return value === undefined || value === null || !Number.isFinite(value)
+      ? invalidCost
+      : maximumWeight - value;
+  };
+
+  for (let row = 1; row <= rowCount; row += 1) {
+    matchedRowByColumn[0] = row;
+    let currentColumn = 0;
+    const minimumReducedCost = new Array<number>(columnCount + 1).fill(
+      Number.POSITIVE_INFINITY,
+    );
+    const usedColumns = new Array<boolean>(columnCount + 1).fill(false);
+
+    do {
+      usedColumns[currentColumn] = true;
+      const currentRow = matchedRowByColumn[currentColumn] ?? 0;
+      let delta = Number.POSITIVE_INFINITY;
+      let nextColumn = 0;
+
+      for (let column = 1; column <= columnCount; column += 1) {
+        if (usedColumns[column]) {
+          continue;
+        }
+        const reducedCost =
+          cost(currentRow - 1, column - 1) -
+          (potentialsByRow[currentRow] ?? 0) -
+          (potentialsByColumn[column] ?? 0);
+        if (reducedCost < (minimumReducedCost[column] ?? Infinity)) {
+          minimumReducedCost[column] = reducedCost;
+          previousColumn[column] = currentColumn;
+        }
+        if ((minimumReducedCost[column] ?? Infinity) < delta) {
+          delta = minimumReducedCost[column] ?? Infinity;
+          nextColumn = column;
+        }
+      }
+
+      for (let column = 0; column <= columnCount; column += 1) {
+        if (usedColumns[column]) {
+          const matchedRow = matchedRowByColumn[column] ?? 0;
+          potentialsByRow[matchedRow] =
+            (potentialsByRow[matchedRow] ?? 0) + delta;
+          potentialsByColumn[column] =
+            (potentialsByColumn[column] ?? 0) - delta;
+        } else {
+          minimumReducedCost[column] =
+            (minimumReducedCost[column] ?? Infinity) - delta;
+        }
+      }
+      currentColumn = nextColumn;
+    } while ((matchedRowByColumn[currentColumn] ?? 0) !== 0);
+
+    do {
+      const prior = previousColumn[currentColumn] ?? 0;
+      matchedRowByColumn[currentColumn] =
+        matchedRowByColumn[prior] ?? 0;
+      currentColumn = prior;
+    } while (currentColumn !== 0);
+  }
+
+  const assignments: Array<[number, number]> = [];
+  for (let column = 1; column <= realColumnCount; column += 1) {
+    const row = (matchedRowByColumn[column] ?? 0) - 1;
+    if (row < 0) {
+      continue;
+    }
+    const value = weights[row]?.[column - 1];
+    if (value !== undefined && value !== null && Number.isFinite(value)) {
+      assignments.push([row, column - 1]);
+    }
+  }
+  return assignments.sort(([leftRow], [rightRow]) => leftRow - rightRow);
+}
+
 function matchObservations(
   gold: EvaluationGoldObservation[],
   actual: ActualObservation[],
   thresholds: EvaluationThresholds,
 ): Match[] {
-  const candidates: Array<Match & { score: number }> = [];
+  const candidates = new Map<string, Match>();
+  const weights: Array<Array<number | null>> = Array.from(
+    { length: gold.length },
+    () => new Array<number | null>(actual.length).fill(null),
+  );
+  const cardinalityBonus = gold.length + actual.length + 1;
 
   for (const [goldIndex, expected] of gold.entries()) {
     const expectedTime = Date.parse(expected.event_time);
@@ -344,46 +483,231 @@ function matchObservations(
         }
       }
 
-      candidates.push({
+      const match: Match = {
         goldIndex,
         actualIndex,
         iou,
         temporalErrorMs,
-        score:
-          (iou ?? 1) * 1_000_000 -
-          temporalErrorMs -
-          goldIndex / 1_000_000 -
-          actualIndex / 1_000_000_000,
-      });
+      };
+      const temporalQuality =
+        thresholds.matching_time_tolerance_ms === 0
+          ? 1
+          : 1 -
+            temporalErrorMs / thresholds.matching_time_tolerance_ms;
+      weights[goldIndex]![actualIndex] =
+        cardinalityBonus + (iou ?? 1) + temporalQuality / 1_000;
+      candidates.set(`${goldIndex}:${actualIndex}`, match);
     }
   }
 
-  candidates.sort((left, right) => right.score - left.score);
-  const usedGold = new Set<number>();
-  const usedActual = new Set<number>();
-  const matches: Match[] = [];
-  for (const candidate of candidates) {
-    if (
-      usedGold.has(candidate.goldIndex) ||
-      usedActual.has(candidate.actualIndex)
-    ) {
-      continue;
+  return maximumWeightAssignment(weights)
+    .map(([goldIndex, actualIndex]) =>
+      candidates.get(`${goldIndex}:${actualIndex}`),
+    )
+    .filter((match): match is Match => match !== undefined);
+}
+
+function assessTracking(
+  gold: EvaluationGoldObservation[],
+  observed: ActualObservation[],
+  matches: Match[],
+): {
+  counts: Pick<
+    EvaluationCounts,
+    | "identity_tracks"
+    | "consistent_identity_tracks"
+    | "gold_tracks"
+    | "mostly_tracked_tracks"
+    | "partially_tracked_tracks"
+    | "mostly_lost_tracks"
+    | "identity_true_positives"
+    | "identity_false_positives"
+    | "identity_false_negatives"
+    | "id_switches"
+    | "fragmentations"
+  >;
+  metrics: Pick<
+    EvaluationMetrics,
+    | "identity_consistency"
+    | "track_coverage_mean"
+    | "mostly_tracked_rate"
+    | "mostly_lost_rate"
+    | "identity_precision"
+    | "identity_recall"
+    | "identity_f1"
+    | "id_switches_per_100_observations"
+    | "fragmentations_per_track"
+  >;
+} {
+  const matchByGoldIndex = new Map(
+    matches.map((match) => [match.goldIndex, match] as const),
+  );
+  const goldTracks = new Map<string, number[]>();
+  for (const [index, item] of gold.entries()) {
+    const indexes = goldTracks.get(item.track_id);
+    if (indexes === undefined) {
+      goldTracks.set(item.track_id, [index]);
+    } else {
+      indexes.push(index);
     }
-    usedGold.add(candidate.goldIndex);
-    usedActual.add(candidate.actualIndex);
-    matches.push({
-      goldIndex: candidate.goldIndex,
-      actualIndex: candidate.actualIndex,
-      iou: candidate.iou,
-      temporalErrorMs: candidate.temporalErrorMs,
+  }
+  for (const indexes of goldTracks.values()) {
+    indexes.sort((left, right) => {
+      const leftTime = Date.parse(gold[left]?.event_time ?? "");
+      const rightTime = Date.parse(gold[right]?.event_time ?? "");
+      return leftTime - rightTime || left - right;
     });
   }
 
-  return matches.sort(
-    (left, right) =>
-      left.goldIndex - right.goldIndex ||
-      left.actualIndex - right.actualIndex,
+  let identityTracks = 0;
+  let consistentIdentityTracks = 0;
+  let mostlyTrackedTracks = 0;
+  let partiallyTrackedTracks = 0;
+  let mostlyLostTracks = 0;
+  let idSwitches = 0;
+  let fragmentations = 0;
+  const coverages: number[] = [];
+
+  for (const indexes of goldTracks.values()) {
+    const subjects = indexes.map((goldIndex) => {
+      const match = matchByGoldIndex.get(goldIndex);
+      return match === undefined
+        ? undefined
+        : observed[match.actualIndex]?.record.subject;
+    });
+    const matchedCount = subjects.filter(
+      (subject): subject is string => subject !== undefined,
+    ).length;
+    const coverage = matchedCount / indexes.length;
+    coverages.push(coverage);
+    if (coverage >= 0.8) {
+      mostlyTrackedTracks += 1;
+    } else if (coverage < 0.2) {
+      mostlyLostTracks += 1;
+    } else {
+      partiallyTrackedTracks += 1;
+    }
+
+    if (indexes.length >= 2) {
+      identityTracks += 1;
+      if (
+        matchedCount === indexes.length &&
+        new Set(subjects).size === 1
+      ) {
+        consistentIdentityTracks += 1;
+      }
+    }
+
+    let lastMatchedSubject: string | undefined;
+    let gapAfterMatch = false;
+    for (const subject of subjects) {
+      if (subject === undefined) {
+        if (lastMatchedSubject !== undefined) {
+          gapAfterMatch = true;
+        }
+        continue;
+      }
+      if (
+        lastMatchedSubject !== undefined &&
+        subject !== lastMatchedSubject
+      ) {
+        idSwitches += 1;
+      }
+      if (gapAfterMatch) {
+        fragmentations += 1;
+      }
+      lastMatchedSubject = subject;
+      gapAfterMatch = false;
+    }
+  }
+
+  const goldTrackIds = [...goldTracks.keys()];
+  const actualSubjects = [
+    ...new Set(observed.map((item) => item.record.subject)),
+  ];
+  const goldTrackIndex = new Map(
+    goldTrackIds.map((id, index) => [id, index] as const),
   );
+  const actualSubjectIndex = new Map(
+    actualSubjects.map((id, index) => [id, index] as const),
+  );
+  const identityOverlap: Array<Array<number | null>> = Array.from(
+    { length: goldTrackIds.length },
+    () => new Array<number | null>(actualSubjects.length).fill(null),
+  );
+  for (const match of matches) {
+    const trackId = gold[match.goldIndex]?.track_id;
+    const subject = observed[match.actualIndex]?.record.subject;
+    const row = trackId === undefined ? undefined : goldTrackIndex.get(trackId);
+    const column =
+      subject === undefined ? undefined : actualSubjectIndex.get(subject);
+    if (row === undefined || column === undefined) {
+      continue;
+    }
+    identityOverlap[row]![column] =
+      (identityOverlap[row]?.[column] ?? 0) + 1;
+  }
+  const identityTruePositives = maximumWeightAssignment(identityOverlap)
+    .map(([row, column]) => identityOverlap[row]?.[column] ?? 0)
+    .reduce((sum, value) => sum + value, 0);
+  const identityFalsePositives =
+    observed.length - identityTruePositives;
+  const identityFalseNegatives = gold.length - identityTruePositives;
+  const identityPrecision =
+    observed.length === 0
+      ? null
+      : ratio(identityTruePositives, observed.length);
+  const identityRecall =
+    gold.length === 0 ? null : ratio(identityTruePositives, gold.length);
+  const identityF1Denominator =
+    2 * identityTruePositives +
+    identityFalsePositives +
+    identityFalseNegatives;
+
+  return {
+    counts: {
+      identity_tracks: identityTracks,
+      consistent_identity_tracks: consistentIdentityTracks,
+      gold_tracks: goldTracks.size,
+      mostly_tracked_tracks: mostlyTrackedTracks,
+      partially_tracked_tracks: partiallyTrackedTracks,
+      mostly_lost_tracks: mostlyLostTracks,
+      identity_true_positives: identityTruePositives,
+      identity_false_positives: identityFalsePositives,
+      identity_false_negatives: identityFalseNegatives,
+      id_switches: idSwitches,
+      fragmentations,
+    },
+    metrics: {
+      identity_consistency:
+        identityTracks === 0
+          ? null
+          : ratio(consistentIdentityTracks, identityTracks),
+      track_coverage_mean: mean(coverages),
+      mostly_tracked_rate:
+        goldTracks.size === 0
+          ? null
+          : ratio(mostlyTrackedTracks, goldTracks.size),
+      mostly_lost_rate:
+        goldTracks.size === 0
+          ? null
+          : ratio(mostlyLostTracks, goldTracks.size),
+      identity_precision: identityPrecision,
+      identity_recall: identityRecall,
+      identity_f1:
+        identityF1Denominator === 0
+          ? null
+          : rounded(
+              (2 * identityTruePositives) / identityF1Denominator,
+            ),
+      id_switches_per_100_observations:
+        gold.length === 0 ? null : rounded((idSwitches * 100) / gold.length),
+      fragmentations_per_track:
+        goldTracks.size === 0
+          ? null
+          : rounded(fragmentations / goldTracks.size),
+    },
+  };
 }
 
 function assessRecords(
@@ -484,34 +808,7 @@ function assessRecords(
     }
   }
 
-  const goldTracks = new Map<string, number[]>();
-  for (const [index, item] of gold.entries()) {
-    const indexes = goldTracks.get(item.track_id);
-    if (indexes === undefined) {
-      goldTracks.set(item.track_id, [index]);
-    } else {
-      indexes.push(index);
-    }
-  }
-  let identityTracks = 0;
-  let consistentIdentityTracks = 0;
-  for (const indexes of goldTracks.values()) {
-    if (indexes.length < 2) {
-      continue;
-    }
-    identityTracks += 1;
-    const matched = matches.filter((match) =>
-      indexes.includes(match.goldIndex),
-    );
-    const subjects = new Set(
-      matched
-        .map((match) => observed[match.actualIndex]?.record.subject)
-        .filter((subject): subject is string => subject !== undefined),
-    );
-    if (matched.length === indexes.length && subjects.size === 1) {
-      consistentIdentityTracks += 1;
-    }
-  }
+  const tracking = assessTracking(gold, observed, matches);
 
   const precision = ratio(matches.length, observed.length);
   const recall = ratio(matches.length, gold.length);
@@ -559,8 +856,7 @@ function assessRecords(
       unexpected_attribute_values: unexpectedAttributeValues,
       evidence_required: evidenceRequired,
       evidence_grounded: evidenceGrounded,
-      identity_tracks: identityTracks,
-      consistent_identity_tracks: consistentIdentityTracks,
+      ...tracking.counts,
       records: records.length,
       schema_valid_records: records.length - schemaErrors,
     },
@@ -600,10 +896,7 @@ function assessRecords(
         evidenceRequired === 0
           ? null
           : ratio(evidenceGrounded, evidenceRequired),
-      identity_consistency:
-        identityTracks === 0
-          ? null
-          : ratio(consistentIdentityTracks, identityTracks),
+      ...tracking.metrics,
       schema_valid_rate: ratio(records.length - schemaErrors, records.length),
     },
     diagnostics: {
@@ -798,6 +1091,10 @@ export function evaluateAdapterScenario(
     format: scenario.format,
     passed: Object.values(gates).every((gate) => gate.passed),
     iterations,
+    matching: {
+      algorithm: "maximum_cardinality_maximum_weight_bipartite",
+      cardinality_first: true,
+    },
     counts: assessment.counts,
     metrics: assessment.metrics,
     diagnostics: assessment.diagnostics,

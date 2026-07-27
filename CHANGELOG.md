@@ -14,6 +14,10 @@ record format.
 - Quantitative gates for observation, type, bbox, time, confidence, attributes,
   evidence, identity, schema validity, diagnostics, and determinism.
 - Reproducible Node.js 22 evaluation baseline and deliberate degradation tests.
+- Global maximum-cardinality, maximum-weight observation matching plus track
+  coverage, identity F1, ID-switch, and fragmentation diagnostics.
+- Reproducible FFmpeg 8.1 H.264 experiment with decoded-pixel ground truth,
+  immutable media/metadata hashes, and representation-effect measurements.
 
 ## [0.1.0] - 2026-07-27
 

@@ -176,8 +176,10 @@ npm run evaluation:run
 The corpus contains four equivalent-format scenarios and 16 gold
 observations. It scores observation preservation, entity type, bbox IoU,
 timestamp and confidence error, semantic attributes, evidence grounding,
-multi-frame identity continuity, schema validity, diagnostics, repeatability,
-size, and end-to-end latency.
+multi-frame identity continuity, track coverage, identity assignment, ID
+switches, fragmentations, schema validity, diagnostics, repeatability, size,
+and end-to-end latency. Feasible observations are paired with a global
+maximum-cardinality, maximum-weight one-to-one assignment.
 
 The checked-in synthetic E1 baseline passes all four scenarios:
 
@@ -191,6 +193,8 @@ The checked-in synthetic E1 baseline passes all four scenarios:
 | Attribute F1 | 1.0 |
 | Evidence grounding | 1.0 |
 | Identity consistency | 1.0 |
+| Track coverage / identity F1 | 1.0 / 1.0 |
+| ID switches / fragmentations | 0 / 0 |
 | Schema-valid rate | 1.0 |
 | Adapter/schema/runtime errors | 0 |
 
@@ -198,6 +202,43 @@ This is a deterministic adapter-conformance result over synthetic fixtures,
 not a claim about detector accuracy or real-video agent comprehension. See the
 [AVEL-Eval methodology](docs/evaluation.md) and
 [full baseline](benchmarks/evaluation-baseline-node22-win32-x64.json).
+
+### Cross the actual video codec boundary
+
+The FFmpeg experiment creates and H.264-encodes a 40-frame clip, obtains
+timestamps with ffprobe, decodes every frame to RGB24, detects two markers
+directly from the pixels, and scores OpenLABEL-to-AVEL output against those
+pixel-derived boxes:
+
+```powershell
+$env:AVEL_FFMPEG_DIR = 'C:\Users\nbware\Documents\ffmpeg-8.1\bin'
+npm run evaluation:media
+```
+
+The checked FFmpeg 8.1 / Node.js 22 result detected and matched all 80
+observations. Mean pixel-to-metadata bbox IoU was `0.909051`, observation and
+identity F1 were `1.0`, and there were no ID switches, fragmentations, or
+schema/runtime errors.
+
+The representation results are deliberately reported without a compression
+claim:
+
+| Representation | Bytes |
+| --- | ---: |
+| H.264 MP4 | 4,652 |
+| OpenLABEL metadata | 67,741 |
+| AVEL JSONL | 69,484 |
+| AVEL projected state | 16,871 |
+| Decoded RGB24 frames | 6,912,000 |
+
+AVEL JSONL was `2.573%` larger than the source metadata and `14.936x` larger
+than the encoded video. The projected current state was `75.095%` smaller than
+the metadata and `99.756%` smaller than decoded pixels. The experiment
+therefore validates codec-crossing semantic fidelity and state projection for
+a controlled scene—not natural-scene detector accuracy, model-token savings,
+or better agent answers. See the
+[full methodology](docs/evaluation.md#ffmpeg-pixel-grounded-media-experiment)
+and [machine-readable report](benchmarks/ffmpeg-media-evaluation-node22-win32-x64.json).
 
 ## Library API
 
@@ -401,6 +442,7 @@ comprehension, or superiority of one source standard. See the
 | OpenLABEL camera-object profile | Experimental |
 | Benchmark API | Experimental |
 | AVEL-Eval 0.1 and E1 corpus | Experimental |
+| FFmpeg pixel-grounded E1 experiment | Experimental |
 | CLI | Release candidate |
 
 Supported runtimes:
@@ -434,6 +476,7 @@ npm run test:coverage
 npm run benchmark:compare
 npm run evaluation:run
 npm run evaluation:baseline
+npm run evaluation:media
 npm run release:check
 npm run release:tag-check -- v0.1.0
 ```
@@ -446,7 +489,8 @@ project, imports the public API, and executes the installed CLI.
 
 The CI matrix covers Node.js 22 and 24 on Linux and Windows, plus Node.js 26 on
 Linux. CI also audits production dependencies, inspects package contents, runs
-the consumer-install smoke test, and uploads comparison and AVEL-Eval reports.
+the consumer-install smoke test, verifies the checked FFmpeg media/report
+artifacts, and uploads comparison and AVEL-Eval reports.
 Publishing a GitHub Release runs a second guarded workflow that verifies
 version alignment, publishes through npm trusted publishing, and attaches the
 package plus checksum to the release.
