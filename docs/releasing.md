@@ -3,16 +3,19 @@
 This process prepares a verifiable GitHub and npm release without allowing
 source, package, tag, and artifact versions to drift.
 
-## One-time publication decisions
+## One-time publication setup
+
+Established in the repository:
+
+- Apache-2.0 `LICENSE` and `NOTICE`;
+- matching SPDX package metadata;
+- public npm package configuration.
 
 Before the first public package release:
 
-1. Select a project license.
-2. Add the canonical `LICENSE` file.
-3. Set the matching SPDX `license` value in `package.json`.
-4. Remove `"private": true`.
-5. Confirm ownership of the `avel-lang` name on npm.
-6. Configure npm trusted publishing for GitHub repository `tauptlab/AVEL`,
+1. Authenticate the publishing owner with npm.
+2. Confirm ownership of the `avel-lang` name through the initial publication.
+3. Configure npm trusted publishing for GitHub repository `tauptlab/AVEL`,
    workflow `publish.yml`, and the `npm publish` action.
 
 Do not automate npm publication before these decisions are complete.

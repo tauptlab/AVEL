@@ -6,10 +6,6 @@ record format.
 
 ## [Unreleased]
 
-- Initial public-distribution preparation.
-- Equivalent-scene semantic comparison and packaging verification.
-- CI coverage for supported Node.js and operating-system combinations.
-
 ## [0.1.0] - 2026-07-27
 
 ### Added
@@ -22,6 +18,9 @@ record format.
   and semantic comparison.
 - Adapter performance and representation-size benchmark API.
 - Conformance, malformed-input, identity, correction, CLI, and package tests.
+- Equivalent-scene semantic comparison and reproducible benchmark baseline.
+- Cross-version CI, enforced coverage thresholds, and consumer-install checks.
+- Apache-2.0 licensing and guarded GitHub/npm release automation.
 
 [Unreleased]: https://github.com/tauptlab/AVEL/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/tauptlab/AVEL/releases/tag/v0.1.0

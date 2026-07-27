@@ -70,10 +70,12 @@ try {
   const paths = new Set(
     descriptor.files.map((file) => file.path),
   );
-  for (const required of [
+  const requiredFiles = [
     "README.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
+    "LICENSE",
+    "NOTICE",
     "SECURITY.md",
     "benchmarks/baseline-node22-win32-x64.json",
     "dist/src/index.js",
@@ -84,7 +86,8 @@ try {
     "docs/spec-v0.1.md",
     "examples/onvif-metadata.xml",
     "examples/openlabel-camera.json",
-  ]) {
+  ];
+  for (const required of requiredFiles) {
     assert.equal(paths.has(required), true, `package is missing ${required}`);
   }
 

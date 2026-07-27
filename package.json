@@ -20,8 +20,8 @@
     "url": "git+https://github.com/tauptlab/AVEL.git"
   },
   "author": "TauPt Lab",
+  "license": "Apache-2.0",
   "type": "module",
-  "private": true,
   "sideEffects": false,
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -60,9 +60,15 @@
     "benchmarks",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
+    "LICENSE",
+    "NOTICE",
     "SECURITY.md",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "tsc -p tsconfig.json",

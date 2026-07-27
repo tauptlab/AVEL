@@ -7,6 +7,7 @@
 An evidence-grounded semantic event stream for video AI agents.
 
 [![CI](https://github.com/tauptlab/AVEL/actions/workflows/ci.yml/badge.svg)](https://github.com/tauptlab/AVEL/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![AVEL format](https://img.shields.io/badge/AVEL-0.1-4f46e5)](docs/spec-v0.1.md)
 [![OpenLABEL](https://img.shields.io/badge/OpenLABEL-1.0.0-00629b)](docs/openlabel-adapter.md)
@@ -20,10 +21,9 @@ history, and trace back to source evidence.
 It is a semantic interoperability layer—not a video codec, inference model,
 transport protocol, or replacement for ONVIF and OpenLABEL.
 
-> **Release status:** AVEL 0.1.0 is an initial release candidate. The schema,
-> adapters, runtime, tests, benchmarks, CI, and packed-package smoke test are in
-> place. Public npm publication remains intentionally disabled until the
-> project owner selects a license.
+> **Release status:** AVEL 0.1.0 is the first public release of the format and
+> reference toolchain. The schema, adapters, runtime, tests, benchmarks,
+> packaging gates, and release automation are included.
 
 ## Why AVEL?
 
@@ -66,6 +66,13 @@ flowchart LR
 
 ## Installation
 
+### From npm
+
+```bash
+npm install avel-lang
+npx avel
+```
+
 ### From source
 
 Requires Node.js 22 or 24 LTS and npm 11 or later.
@@ -85,9 +92,6 @@ Release candidates are verified as installable npm tarballs:
 npm install ./avel-lang-0.1.0.tgz
 npx avel
 ```
-
-The unscoped npm name `avel-lang` was available when this release candidate was
-prepared, but the package has not yet been published to the public registry.
 
 ## Quick start
 
@@ -425,9 +429,8 @@ checksum to the release.
 
 ## Contributing and security
 
-Contributions are welcome once the public repository is initialized. Read
-[CONTRIBUTING.md](CONTRIBUTING.md) before changing the frozen schema or adapter
-semantics.
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before
+changing the frozen schema or adapter semantics.
 
 Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
 Do not include camera credentials, private stream URIs, or production biometric
@@ -435,10 +438,9 @@ metadata in public issues.
 
 ## License
 
-A project license has not yet been selected. A public repository alone does not
-grant permission to reuse the code. Public npm publication remains disabled
-with `"private": true` until the owner chooses a license and the corresponding
-`LICENSE` file and package metadata are added.
+Copyright 2026 TauPt Lab. Licensed under the
+[Apache License 2.0](LICENSE). Attribution notices are recorded in
+[NOTICE](NOTICE).
 
 ## Standards
 
